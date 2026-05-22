@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ExternalLink, Github, Eye, Star, Filter } from 'lucide-react';
 import '../styles/Projects.css'
+import cuentokilometros from '../assets/cuentokilometros.png'
 import nomadax from '../assets/nomadax.png'
 import todolist from '../assets/todolist.png'
 import shoppingcart from '../assets/shoppingcart.png'
@@ -14,8 +15,28 @@ import authservice from '../assets/authservice.png'
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('all');
   const [hoveredProject, setHoveredProject] = useState(null);
+  const [showAll, setShowAll] = useState(false);
 
   const projects = [
+    {
+      id: 10,
+      title: 'Cuento Kilómetros (Renault)',
+      description: 'Plataforma interactiva de audio cuentos infantiles desarrollada en colaboración directa con Renault. Permite a los usuarios seleccionar los miembros del viaje, elegir su modelo de auto Renault (Kwid, Duster, Arkana, etc.), y generar cuentos de audio personalizados impulsados por Inteligencia Artificial para acompañar el camino.',
+      image: cuentokilometros,
+      category: 'fullstack',
+      technologies: ['React', 'Next.js', 'Tailwind CSS', 'Node.js', 'AI Audio API', 'Vercel'],
+      features: [
+        'Selección interactiva de personajes',
+        'Selector del catálogo Renault',
+        'Generación personalizada por IA',
+        'Reproductor de audio integrado'
+      ],
+      links: {
+        live: 'https://cuentokilometros.com/'
+      },
+      status: 'Completado',
+      year: '2025'
+    },
     {
       id: 1,
       title: 'NomadaX',
@@ -35,6 +56,24 @@ const Projects = () => {
       },
       status: 'Completado',
       year: '2025'
+    },
+    {
+      id: 4,
+      title: 'Chat en tiempo real con Angular',
+      description: 'Aplicación de chat desarrollada con Angular y backend con WebSockets.',
+      image: chatgo,
+      category: 'fullstack',
+      technologies: ['Angular', 'Node.js', 'Socket.IO'],
+      features: [
+        'Mensajería en tiempo real',
+        'Backend con WebSockets',
+        'Interfaz con Angular'
+      ],
+      links: {
+        github: 'https://github.com/TeoLoop/ChatGo'
+      },
+      status: 'Completado',
+      year: '2024'
     },
     {
       id: 2,
@@ -68,24 +107,6 @@ const Projects = () => {
       ],
       links: {
         github: 'https://github.com/TeoLoop/ShoppingCart-React'
-      },
-      status: 'Completado',
-      year: '2024'
-    },
-    {
-      id: 4,
-      title: 'Chat en tiempo real con Angular',
-      description: 'Aplicación de chat desarrollada con Angular y backend con WebSockets.',
-      image: chatgo,
-      category: 'fullstack',
-      technologies: ['Angular', 'Node.js', 'Socket.IO'],
-      features: [
-        'Mensajería en tiempo real',
-        'Backend con WebSockets',
-        'Interfaz con Angular'
-      ],
-      links: {
-        github: 'https://github.com/TeoLoop/ChatGo'
       },
       status: 'Completado',
       year: '2024'
@@ -192,6 +213,10 @@ const Projects = () => {
     ? projects 
     : projects.filter(project => project.category === activeFilter);
 
+  const visibleProjects = showAll 
+    ? filteredProjects 
+    : filteredProjects.slice(0, 3);
+
   const getStatusColor = (status) => {
     switch (status) {
       case 'Completado':
@@ -222,7 +247,10 @@ const Projects = () => {
           {filters.map((filter) => (
             <button
               key={filter.key}
-              onClick={() => setActiveFilter(filter.key)}
+              onClick={() => {
+                setActiveFilter(filter.key);
+                setShowAll(false);
+              }}
               className={`filter-button ${activeFilter === filter.key ? 'active' : ''}`}
             >
               {filter.label}
@@ -232,7 +260,7 @@ const Projects = () => {
         </div>
 
         <div className="projects-grid">
-          {filteredProjects.map((project) => (
+          {visibleProjects.map((project) => (
             <div
               key={project.id}
               className="project-card"
@@ -327,6 +355,17 @@ const Projects = () => {
             </div>
           ))}
         </div>
+
+        {filteredProjects.length > 3 && (
+          <div className="projects-show-more">
+            <button 
+              onClick={() => setShowAll(!showAll)} 
+              className="btn btn-secondary"
+            >
+              {showAll ? 'Ver menos' : 'Ver más'}
+            </button>
+          </div>
+        )}
 
         <div className="projects-cta">
           <div className="cta-content">

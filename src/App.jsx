@@ -12,6 +12,32 @@ import { ThemeProvider } from './context/ThemeContext';
 import './styles/globals.css'; 
 
 const App = () => {
+  useEffect(() => {
+    let mouseActive = false;
+    const handleMouseMove = (e) => {
+      if (!mouseActive) {
+        document.body.classList.add('mouse-active');
+        mouseActive = true;
+      }
+      document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+      document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+      
+      const card = e.target.closest('.project-card, .cert-card, .stat-card, .code-snippet, .interest-item, .skill-chip, .btn');
+      if (card) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--card-mouse-x', `${x}px`);
+        card.style.setProperty('--card-mouse-y', `${y}px`);
+      }
+    };
+    
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, []);
+
   return (
     <ThemeProvider>
       <div className="app">

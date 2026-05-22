@@ -7,10 +7,24 @@ const Experience = () => {
 
   const experiences = [
     {
+      company: 'Mercado Libre',
+      position: 'Software Engineer',
+      location: 'Montevideo, Uruguay (Híbrido)',
+      period: 'Junio 2026 - Presente',
+      type: 'Tiempo completo',
+      description: 'Diseño, desarrollo y optimización de microservicios backend robustos de alta disponibilidad y concurrencia para la plataforma de comercio electrónico líder de América Latina.',
+      achievements: [
+        'Optimización y mantenimiento de APIs RESTful de alto rendimiento en arquitecturas orientadas a eventos y mensajería distribuida',
+        'Diseño de soluciones escalables empleando Java (Spring Boot), Go y servicios cloud para asegurar resiliencia ante picos de demanda masivos',
+        'Colaboración con equipos de ingeniería multiculturales bajo metodologías ágiles y altos estándares de testing y calidad de software'
+      ],
+      technologies: ['Java', 'Spring Boot', 'Go', 'Microservicios', 'REST APIs', 'Cloud Computing', 'Docker', 'Git', 'Agile']
+    },
+    {
       company: 'Antel',
       position: 'Software Developer',
       location: 'Montevideo, Uruguay',
-      period: '2025 - Presente',
+      period: '2025 - Junio 2026',
       type: 'Tiempo completo',
       description: 'Desarrollo y mantenimiento de aplicaciones empresariales con Java (Spring Boot) y React.js, aplicando principios de arquitectura de microservicios.',
       achievements: [
@@ -42,16 +56,16 @@ const Experience = () => {
       company: 'Freelance',
       position: 'Desarrollador Web',
       location: 'Remoto',
-      period: '2021 - 2022',
+      period: '2021 - Presente',
       type: 'Freelance',
-      description: 'Desarrollo de sitios web básicos y mantenimiento de páginas para clientes particulares.',
+      description: 'Desarrollo de soluciones fullstack a medida y mantenimiento de aplicaciones de software para empresas y emprendimientos locales e internacionales.',
       achievements: [
-        'Diseñé y desarrollé sitios web responsivos para emprendimientos locales',
-        'Realicé mantenimiento y mejoras en sitios existentes',
-        'Me comuniqué directamente con clientes para comprender sus necesidades y brindar soluciones simples y efectivas',
-        'Fortalecí mis habilidades en desarrollo frontend y buenas prácticas de diseño web'
+        'Diseñé y desarrollé la plataforma web \'Cuento Kilómetros\' en colaboración directa con Renault, integrando Inteligencia Artificial para la generación automatizada de audio cuentos infantiles personalizados basados en los ocupantes y el modelo de auto',
+        'Desarrollé y desplegué sitios web responsivos y de alto rendimiento aplicando tecnologías como React, Next.js y Node.js',
+        'Me comuniqué directamente con clientes corporativos y particulares para relevar requerimientos, definir arquitectura y entregar soluciones eficientes',
+        'Diseñé interfaces de usuario intuitivas y apliqué mejores prácticas de accesibilidad y SEO'
       ],
-      technologies: ['HTML5', 'CSS3', 'JavaScript', 'WordPress']
+      technologies: ['React.js', 'Next.js', 'Node.js', 'AI Integration', 'HTML5', 'CSS3', 'JavaScript', 'WordPress']
     }
   ];
 

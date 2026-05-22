@@ -128,24 +128,11 @@ const Skills = () => {
                   <h3 className="heading-4">{category.title}</h3>
                 </div>
                 
-                <div className="skills-list">
+                <div className="skills-list-chips">
                   {category.skills.map((skill, skillIndex) => (
-                    <div key={skillIndex} className="skill-item">
-                      <div className="skill-info">
-                        <span className="skill-name">{skill.name}</span>
-                        <span className="skill-percentage">{skill.level}%</span>
-                      </div>
-                      <div className="skill-bar">
-                        <div 
-                          className="skill-progress"
-                          style={{
-                            width: isVisible ? `${skill.level}%` : '0%',
-                            backgroundColor: skill.color,
-                            transitionDelay: `${(categoryIndex * 100) + (skillIndex * 50)}ms`
-                          }}
-                        />
-                      </div>
-                    </div>
+                    <span key={skillIndex} className="skill-chip">
+                      {skill.name}
+                    </span>
                   ))}
                 </div>
               </div>

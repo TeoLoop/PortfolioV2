@@ -454,3 +454,224 @@
   ::-webkit-scrollbar-thumb:hover {
     background: var(--border-hover);
   }
+
+/* ========================================================
+   CYBER MODE, TELEMETRY HUD & FLOATING AGENT TRIGGERS
+   ======================================================== */
+
+/* Cyber Mode Glow & Matrix Atmosphere */
+html.cyber-mode {
+  --accent-primary: #10b981;
+  --accent-secondary: #06b6d4;
+  --bg-primary: #05070a;
+  --bg-secondary: #0a0e14;
+  --bg-tertiary: #111722;
+  --border-color: #1e293b;
+  --border-hover: #334155;
+  --spotlight-color: rgba(6, 182, 212, 0.12);
+}
+
+html.cyber-mode body {
+  background-image: 
+    linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* Cyber Telemetry HUD Bar */
+.cyber-hud-bar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 100vw;
+  background: rgba(10, 14, 20, 0.95);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.4);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  z-index: 999;
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 0;
+  animation: slideDownHud 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideDownHud {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.hud-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: monospace;
+}
+
+.hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #34d399;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.hud-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulseHud 1.5s infinite;
+}
+
+@keyframes pulseHud {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.3); }
+}
+
+.hud-metrics {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  overflow-x: auto;
+}
+
+.hud-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.hud-stat strong {
+  color: #f1f5f9;
+}
+
+.hud-close-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.hud-close-btn:hover {
+  color: #fff;
+  background: #1e293b;
+}
+
+/* Floating AI Agent & Arcade Triggers */
+.floating-triggers-container {
+  position: fixed;
+  bottom: 1.75rem;
+  right: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  z-index: 9998;
+}
+
+.floating-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 0 15px rgba(16, 185, 129, 0.1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(10px);
+}
+
+.floating-pill-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.arcade-trigger {
+  border-color: rgba(168, 85, 247, 0.4);
+  color: #c084fc;
+}
+
+.arcade-trigger:hover {
+  background: rgba(168, 85, 247, 0.15);
+  box-shadow: 0 10px 25px -5px rgba(168, 85, 247, 0.4);
+  color: #fff;
+}
+
+.arcade-icon-pulse {
+  animation: arcadeTilt 2s infinite ease-in-out;
+}
+
+@keyframes arcadeTilt {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+.cyber-trigger {
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+.cyber-trigger.cyber-on {
+  border-color: #06b6d4;
+  color: #06b6d4;
+  background: rgba(6, 182, 212, 0.12);
+}
+
+.copilot-trigger {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 10px 30px -5px rgba(16, 185, 129, 0.5);
+  padding: 0.65rem 1.15rem;
+}
+
+.copilot-trigger:hover {
+  box-shadow: 0 12px 35px -4px rgba(16, 185, 129, 0.7);
+}
+
+.copilot-dot-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px #ffffff;
+  animation: heroPulse 1.6s infinite;
+}
+
+.sparkle-rot {
+  animation: spinSlow 6s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 640px) {
+  .floating-triggers-container {
+    bottom: 1rem;
+    right: 1rem;
+  }
+  .cyber-trigger {
+    display: none;
+  }
+  .floating-pill-btn {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.76rem;
+  }
+}

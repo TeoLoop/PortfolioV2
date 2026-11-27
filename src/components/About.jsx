@@ -1,22 +1,22 @@
 import React from 'react';
-import { Code2, Coffee, Heart, Target } from 'lucide-react';
+import { Code2, Zap, Heart, Target, Cpu, Sparkles, ShieldCheck, Database } from 'lucide-react';
 import '../styles/About.css'
 
 const About = () => {
   const stats = [
     { number: '3+', label: 'Años de experiencia', icon: Target },
-    { number: '4+', label: 'Proyectos completados', icon: Code2 },
-    { number: '500+', label: 'Tazas de café', icon: Coffee },
-    { number: '100%', label: 'Dedicación', icon: Heart }
+    { number: '2', label: 'Equipos en Mercado Libre', icon: Cpu },
+    { number: '1536-D', label: 'Espacios Vectoriales', icon: Database },
+    { number: '98%+', label: 'TDD & SDD Compliance', icon: ShieldCheck }
   ];
 
   const interests = [
-    'Desarrollo Web Moderno',
-    'Arquitectura de Software',
-    'UI/UX Design',
-    'Metodologías Ágiles',
-    'Inteligencia Artificial',
-    'Open Source'
+    'Embeddings & Vector Databases',
+    'Loops Agénticos Autónomos',
+    'Spec-Driven Development (SDD)',
+    'Test-Driven Development (TDD)',
+    'Modelos SOTA (Claude, Gemini, GPT)',
+    'Microservicios en Go & Java'
   ];
 
   return (
@@ -29,25 +29,25 @@ const About = () => {
                 <span className="text-accent">01.</span> Sobre mí
               </h2>
               <p className="text-large text-secondary mb-8">
-                Desarrollador apasionado por crear soluciones digitales innovadoras
+                Software Engineer en Mercado Libre impulsando sistemas de Inteligencia Artificial de clase mundial
               </p>
             </div>
 
             <div className="about-description">
               <p className="text-base mb-6">
-                Desarrollador de Software Full Stack, con más de 3 años de experiencia en el ámbito del desarrollo, mantenimiento y optimización de aplicaciones empresariales. Especializado en backend con Java y Spring Boot, aplicando prácticas DevOps, CI/CD, Docker y Kubernetes para crear soluciones escalables y de alto rendimiento.
+                Ingeniero de software con más de 3 años de experiencia en desarrollo, arquitectura y optimización de sistemas distribuidos de alto volumen. Actualmente en <strong>Mercado Libre</strong>, he transitado por <strong>2 equipos estratégicos</strong>, especializándome en <strong>embeddings densos, bases de datos vectoriales (pgvector, Qdrant)</strong> y motores de búsqueda semántica de latencia ultra-baja (&lt;30ms).
               </p>
 
               <p className="text-base mb-6">
-                También cuento con experiencia en React.js para el desarrollo de interfaces modernas, así como en bases de datos relacionales y Solr para búsquedas eficientes. Apasionado por la mejora continua, el trabajo en equipo y las buenas prácticas de ingeniería.
+                Diseño e implemento <strong>loops agénticos autónomos</strong> integrando los últimos modelos fundacionales del mundo (Claude 3.5, Gemini 1.5/2.0, GPT-4o, DeepSeek) con metodologías de ingeniería rigurosas: <strong>Spec-Driven Development (SDD)</strong> y <strong>Test-Driven Development (TDD)</strong> con evaluaciones automatizadas continuas.
               </p>
 
               <p className="text-base mb-8">
-                Actualmente me sigo formando de manera continua, con el objetivo de seguir creciendo en entornos cloud, backend y arquitectura de software.
+                Cuento con sólida experiencia construyendo microservicios resilientes en <strong>Java (Spring Boot)</strong> y <strong>Go</strong>, desplegados en entornos cloud con Docker y Kubernetes, combinando excelencia técnica con un enfoque implacable en el impacto de negocio.
               </p>
 
               <div className="interests">
-                <h3 className="heading-4 mb-4">Áreas de interés:</h3>
+                <h3 className="heading-4 mb-4">Áreas de especialidad:</h3>
                 <div className="interests-grid">
                   {interests.map((interest, index) => (
                     <div key={index} className="interest-item">

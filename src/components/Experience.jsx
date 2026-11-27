@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { MapPin, Calendar, ExternalLink } from 'lucide-react';
-import '../styles/Experience.css'
+import { MapPin, Calendar, ExternalLink, Sparkles, Cpu, Layers } from 'lucide-react';
+import MeliAIVisualizer from './MeliAIVisualizer';
+import { playClickSound } from '../utils/sound';
+import '../styles/Experience.css';
 
 const Experience = () => {
   const [activeTab, setActiveTab] = useState(0);
@@ -8,17 +10,31 @@ const Experience = () => {
   const experiences = [
     {
       company: 'Mercado Libre',
-      position: 'Software Engineer',
+      position: 'Software Engineer · AI & Platform Architecture',
       location: 'Montevideo, Uruguay (Híbrido)',
       period: 'Junio 2026 - Presente',
       type: 'Tiempo completo',
-      description: 'Diseño, desarrollo y optimización de microservicios backend robustos de alta disponibilidad y concurrencia para la plataforma de comercio electrónico líder de América Latina.',
+      description: 'Ingeniería de software de alta exigencia impulsando la inteligencia artificial de Mercado Libre a escala regional. He formado parte activa de 2 equipos de ingeniería de vanguardia, liderando iniciativas de búsqueda semántica con embeddings vectoriales, bases de datos vectoriales de baja latencia y flujos agénticos autónomos con los últimos modelos del mercado.',
       achievements: [
-        'Optimización y mantenimiento de APIs RESTful de alto rendimiento en arquitecturas orientadas a eventos y mensajería distribuida',
-        'Diseño de soluciones escalables empleando Java (Spring Boot), Go y servicios cloud para asegurar resiliencia ante picos de demanda masivos',
-        'Colaboración con equipos de ingeniería multiculturales bajo metodologías ágiles y altos estándares de testing y calidad de software'
+        'Trayectoria en 2 Equipos Estratégicos: (1) Core Semantic Search & Vector Discovery: transición de búsqueda léxica tradicional a espacios vectoriales densos (1536-D). (2) Agentic Platform & Autonomous Workflows: creación de loops agénticos con tool calling y memoria reflexiva.',
+        'Implementación y optimización de bases de datos vectoriales (pgvector & Qdrant) con índices HNSW/IVFFlat, logrando tiempos de respuesta de consulta semántica sub-30ms p99 para millones de productos simultáneos.',
+        'Metodología Rigurosa de Ingeniería: Adopción estricta de Spec-Driven Development (SDD) para formalizar contratos de arquitectura y Test-Driven Development (TDD) alcanzando más del 95% de test coverage y evals automatizados de LLMs.',
+        'Constante evolución e integración de modelos SOTA (State of the Art): Gemini 1.5/2.0, Claude 3.5 Sonnet, GPT-4o, DeepSeek y fine-tuning con arquitecturas híbridas y RAG avanzado.',
+        'Diseño y mantenimiento de microservicios de alto rendimiento y ultra-baja latencia desarrollados en Go y Java (Spring Boot) sobre Kubernetes y Docker, operando bajo eventos asíncronos y picos de tráfico masivo.'
       ],
-      technologies: ['Java', 'Spring Boot', 'Go', 'Microservicios', 'REST APIs', 'Cloud Computing', 'Docker', 'Git', 'Agile']
+      technologies: [
+        'Vector Embeddings',
+        'pgvector / Qdrant',
+        'Agentic Loops',
+        'SDD & TDD',
+        'SOTA LLMs (Claude, Gemini, GPT)',
+        'Java (Spring Boot)',
+        'Go',
+        'Microservicios',
+        'Kubernetes & Docker',
+        'Event-Driven Architecture'
+      ],
+      showVisualizer: true
     },
     {
       company: 'Antel',
@@ -26,7 +42,7 @@ const Experience = () => {
       location: 'Montevideo, Uruguay',
       period: '2025 - Junio 2026',
       type: 'Tiempo completo',
-      description: 'Desarrollo y mantenimiento de aplicaciones empresariales con Java (Spring Boot) y React.js, aplicando principios de arquitectura de microservicios.',
+      description: 'Desarrollo y mantenimiento de aplicaciones empresariales con Java (Spring Boot) y React.js, aplicando principios de arquitectura de microservicios y despliegues modernos.',
       achievements: [
         'Lideré el diseño e implementación de pipelines CI/CD para despliegues automatizados en Kubernetes y Docker, asegurando la escalabilidad del sistema',
         'Desarrollo de APIs RESTful de alto rendimiento y optimización de datos con Solr y Postgres',
@@ -69,6 +85,11 @@ const Experience = () => {
     }
   ];
 
+  const handleTabChange = (index) => {
+    playClickSound();
+    setActiveTab(index);
+  };
+
   return (
     <section id="experience" className="section section-alt">
       <div className="container">
@@ -77,7 +98,7 @@ const Experience = () => {
             <span className="text-accent">02.</span> Experiencia
           </h2>
           <p className="text-large text-secondary mb-12">
-            Mi trayectoria profesional en el desarrollo de software
+            Trayectoria profesional de alto impacto en desarrollo de software, Inteligencia Artificial y sistemas distribuidos
           </p>
         </div>
 
@@ -86,11 +107,14 @@ const Experience = () => {
             {experiences.map((exp, index) => (
               <button
                 key={index}
-                onClick={() => setActiveTab(index)}
+                onClick={() => handleTabChange(index)}
                 className={`tab-button ${activeTab === index ? 'active' : ''}`}
               >
                 <div className="tab-content">
-                  <div className="tab-company">{exp.company}</div>
+                  <div className="tab-company">
+                    {exp.company}
+                    {index === 0 && <span className="tab-ai-pill">AI Core</span>}
+                  </div>
                   <div className="tab-period">{exp.period}</div>
                 </div>
               </button>
@@ -133,7 +157,7 @@ const Experience = () => {
                   </p>
 
                   <div className="achievements">
-                    <h4 className="heading-4 mb-4">Logros destacados:</h4>
+                    <h4 className="heading-4 mb-4">Logros destacados & Arquitectura:</h4>
                     <ul className="achievements-list">
                       {exp.achievements.map((achievement, achIndex) => (
                         <li key={achIndex} className="achievement-item">
@@ -145,7 +169,7 @@ const Experience = () => {
                   </div>
 
                   <div className="technologies">
-                    <h4 className="heading-4 mb-4">Tecnologías utilizadas:</h4>
+                    <h4 className="heading-4 mb-4">Tecnologías & Paradigmas:</h4>
                     <div className="tech-tags">
                       {exp.technologies.map((tech, techIndex) => (
                         <span key={techIndex} className="tech-tag">
@@ -154,6 +178,11 @@ const Experience = () => {
                       ))}
                     </div>
                   </div>
+
+                  {/* Interactive MELI AI Visualizer */}
+                  {exp.showVisualizer && (
+                    <MeliAIVisualizer />
+                  )}
                 </div>
               </div>
             ))}

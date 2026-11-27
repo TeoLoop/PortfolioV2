@@ -83,6 +83,20 @@
     font-weight: 600;
     font-size: 0.875rem;
     margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+}
+
+.tab-ai-pill {
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--accent-primary);
+    margin-left: 0.45rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
 }
 
 .tab-period {

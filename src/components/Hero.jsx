@@ -1,18 +1,34 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDown, Github, Linkedin, Mail, Download } from 'lucide-react';
-import '../styles/Hero.css'
+import { 
+  ArrowDown, 
+  Github, 
+  Linkedin, 
+  Mail, 
+  Download, 
+  Zap, 
+  Gamepad2, 
+  Bot, 
+  Sparkles, 
+  ShieldCheck, 
+  Database 
+} from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import { playClickSound } from '../utils/sound';
+import '../styles/Hero.css';
 import FotoPerfil from '../assets/FP.jpg';
 
 const Hero = () => {
+  const { openArcade, openCopilot } = useTheme();
   const [text, setText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
-  const [typingSpeed, setTypingSpeed] = useState(150);
+  const [typingSpeed, setTypingSpeed] = useState(140);
 
   const titles = [
-    'Desarrollador Full Stack',
-    'Creador de Soluciones Web',
-    'Apasionado por la Tecnología'
+    'Software Engineer @ Mercado Libre',
+    'Especialista en IA & Embeddings Vectoriales',
+    'Loops Agénticos, SDD & TDD',
+    'Backend Engineer · Go & Java Spring Boot'
   ];
 
   useEffect(() => {
@@ -25,10 +41,10 @@ const Hero = () => {
         : fullText.substring(0, text.length + 1)
       );
 
-      setTypingSpeed(isDeleting ? 30 : 150);
+      setTypingSpeed(isDeleting ? 25 : 120);
 
       if (!isDeleting && text === fullText) {
-        setTimeout(() => setIsDeleting(true), 1000);
+        setTimeout(() => setIsDeleting(true), 1300);
       } else if (isDeleting && text === '') {
         setIsDeleting(false);
         setLoopNum(loopNum + 1);
@@ -40,7 +56,13 @@ const Hero = () => {
   }, [text, isDeleting, loopNum, typingSpeed, titles]);
 
   const scrollToNext = () => {
+    playClickSound();
     document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const scrollToSection = (id) => {
+    playClickSound();
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -48,6 +70,18 @@ const Hero = () => {
       <div className="container">
         <div className="hero-content">
           <div className="hero-text">
+            {/* Live Status Badges */}
+            <div className="hero-badges-row animate-fade-in-up">
+              <span className="hero-live-badge">
+                <span className="live-dot-pulse"></span>
+                Software Engineer @ Mercado Libre (AI Core)
+              </span>
+              <span className="hero-tag-badge">
+                <Zap size={13} className="text-accent" />
+                Embeddings & Loops Agénticos
+              </span>
+            </div>
+
             <div className="hero-greeting animate-fade-in-up">
               <span className="text-accent">Hola, soy</span>
             </div>
@@ -62,24 +96,46 @@ const Hero = () => {
             </div>
 
             <p className="hero-description animate-fade-in-up">
-              Desarrollador de Software Full Stack con más de 3 años de experiencia en desarrollo, mantenimiento y optimización de aplicaciones empresariales. Especializado en backend con Java y Spring Boot, aplicando prácticas DevOps, CI/CD, Docker y Kubernetes para crear soluciones escalables y de alto rendimiento.
+              Software Engineer en <strong>Mercado Libre</strong> operando en la frontera de la Inteligencia Artificial. Trayectoria en <strong>2 equipos de alto impacto</strong>: desde búsqueda semántica sobre <strong>espacios vectoriales densos</strong> y bases de datos vectoriales (pgvector, Qdrant), hasta la orquestación de <strong>loops agénticos autónomos</strong> con los últimos modelos SOTA, rigurosidad metodológica con <strong>SDD (Spec-Driven Development)</strong> y <strong>TDD (Test-Driven Development)</strong>, y microservicios escalables en <strong>Go y Java Spring Boot</strong>.
             </p>
 
+            {/* Quick Interactive Actions */}
             <div className="hero-actions animate-fade-in-up">
               <button
-                onClick={() => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => scrollToSection('experience')}
                 className="btn btn-primary"
               >
-                Ver mis proyectos
+                <Zap size={18} />
+                Explorar AI Mercado Libre
               </button>
+
+              <button
+                onClick={() => openArcade()}
+                className="btn btn-arcade"
+                title="Jugar minijuego retro"
+              >
+                <Gamepad2 size={18} />
+                🎮 Jugar Arcade
+              </button>
+
+              <button
+                onClick={() => openCopilot()}
+                className="btn btn-copilot"
+                title="Hablar con el agente de Mateo"
+              >
+                <Bot size={18} />
+                🤖 Preguntar a Copilot
+              </button>
+
               <a href="/MateoLopezCV.pdf" download>
                 <button className="btn btn-secondary">
-                  <Download size={20} />
-                  Descargar CV
+                  <Download size={18} />
+                  CV
                 </button>
               </a>
             </div>
 
+            {/* Social Links */}
             <div className="hero-social animate-fade-in-up">
               <a
                 href="https://github.com/TeoLoop"
@@ -88,7 +144,7 @@ const Hero = () => {
                 className="social-link"
                 aria-label="GitHub"
               >
-                <Github size={24} />
+                <Github size={22} />
               </a>
               <a
                 href="https://www.linkedin.com/in/lopezmateo/"
@@ -97,23 +153,39 @@ const Hero = () => {
                 className="social-link"
                 aria-label="LinkedIn"
               >
-                <Linkedin size={24} />
+                <Linkedin size={22} />
               </a>
               <a
                 href="mailto:matelopez2830@gmail.com"
                 className="social-link"
                 aria-label="Email"
               >
-                <Mail size={24} />
+                <Mail size={22} />
               </a>
+              <span className="social-hint">· Presiona <strong>⌘K</strong> o <strong>Ctrl+K</strong> para comandos rápidos</span>
             </div>
           </div>
 
+          {/* Hero Visual Avatar with Live Telemetry */}
           <div className="hero-visual animate-slide-in-right">
             <div className="hero-avatar">
               <div className="avatar-bg"></div>
               <div className="avatar-content">
                 <img src={FotoPerfil} alt="Mateo López" className="avatar-image" />
+              </div>
+              
+              {/* Floating Tech Chips */}
+              <div className="avatar-floating-chip chip-top-left">
+                <Database size={14} className="text-accent" />
+                <span>Vector DBs</span>
+              </div>
+              <div className="avatar-floating-chip chip-bottom-right">
+                <ShieldCheck size={14} className="text-accent" />
+                <span>SDD · TDD</span>
+              </div>
+              <div className="avatar-floating-chip chip-bottom-left">
+                <Sparkles size={14} className="text-accent" />
+                <span>Agentic Loops</span>
               </div>
             </div>
           </div>

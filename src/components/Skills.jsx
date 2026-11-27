@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Code, Database, Server, Palette, Wrench, Cloud } from 'lucide-react';
+import { Code, Database, Server, Palette, Wrench, Cloud, Sparkles, Cpu, Zap, Brain } from 'lucide-react';
 import '../styles/Skills.css'
 
 
@@ -9,11 +9,23 @@ const Skills = () => {
 
   const skillCategories = [
     {
+      title: 'IA Generativa & Agentic Systems',
+      icon: Sparkles,
+      skills: [
+        { name: 'Vector Embeddings (1536-D)', level: 95, color: '#10B981' },
+        { name: 'Vector DBs (pgvector / Qdrant)', level: 92, color: '#06B6D4' },
+        { name: 'Loops Agénticos & Tool Calling', level: 94, color: '#A855F7' },
+        { name: 'SDD (Spec-Driven) & TDD', level: 96, color: '#3B82F6' },
+        { name: 'SOTA LLMs (Claude, Gemini, GPT-4o)', level: 92, color: '#F59E0B' },
+        { name: 'RAG Avanzado & Búsqueda Semántica', level: 95, color: '#10B981' }
+      ]
+    },
+    {
       title: 'Frontend',
       icon: Code,
       skills: [
-        { name: 'React', level: 75, color: '#61DAFB' },
-        { name: 'JavaScript', level: 86, color: '#FFCA28' },
+        { name: 'React', level: 85, color: '#61DAFB' },
+        { name: 'JavaScript', level: 88, color: '#FFCA28' },
         { name: 'HTML5/CSS3', level: 95, color: '#E34F26' },
         { name: 'Tailwind CSS', level: 90, color: '#06B6D4' }
       ]
@@ -22,10 +34,10 @@ const Skills = () => {
       title: 'Backend',
       icon: Server,
       skills: [
-        { name: 'Java', level: 82, color: '#DC382D' },
-        { name: 'Python', level: 40, color: '#3776AB' },
-        { name: 'REST APIs', level: 92, color: '#FF6B35' },
-        { name: 'Spring Boot', level: 85, color: '#FF6B35' }
+        { name: 'Java & Spring Boot', level: 88, color: '#DC382D' },
+        { name: 'Go (Golang)', level: 80, color: '#00ADD8' },
+        { name: 'REST APIs & Event-Driven', level: 94, color: '#FF6B35' },
+        { name: 'Python', level: 70, color: '#3776AB' }
       ]
     },
     {

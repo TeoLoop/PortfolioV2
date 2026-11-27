@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -8,8 +8,13 @@ import Projects from './components/Projects';
 import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import CyberHUD from './components/CyberHUD';
+import NeuralArcadeGame from './components/NeuralArcadeGame';
+import AICopilotModal from './components/AICopilotModal';
+import CommandPalette from './components/CommandPalette';
+import FloatingAITrigger from './components/FloatingAITrigger';
 import { ThemeProvider } from './context/ThemeContext';
-import './styles/globals.css'; 
+import './styles/globals.css';
 
 const App = () => {
   useEffect(() => {
@@ -22,7 +27,7 @@ const App = () => {
       document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
       document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
       
-      const card = e.target.closest('.project-card, .cert-card, .stat-card, .code-snippet, .interest-item, .skill-chip, .btn');
+      const card = e.target.closest('.project-card, .cert-card, .stat-card, .code-snippet, .interest-item, .skill-chip, .btn, .meli-team-card, .pipeline-step');
       if (card) {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
@@ -42,6 +47,8 @@ const App = () => {
     <ThemeProvider>
       <div className="app">
         <Header />
+        <CyberHUD />
+        
         <main>
           <Hero />
           <About />
@@ -51,7 +58,14 @@ const App = () => {
           <Certifications />
           <Contact />
         </main>
+        
         <Footer />
+
+        {/* Global Interactive Elements */}
+        <NeuralArcadeGame />
+        <AICopilotModal />
+        <CommandPalette />
+        <FloatingAITrigger />
       </div>
     </ThemeProvider>
   );

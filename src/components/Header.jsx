@@ -38,10 +38,9 @@ const Header = () => {
 
   const navItems = [
     { id: 'home', label: 'Inicio', icon: User },
-    { id: 'about', label: 'Sobre mí', icon: User },
-    { id: 'experience', label: 'Experiencia', icon: Briefcase },
-    { id: 'skills', label: 'Habilidades', icon: Code },
-    { id: 'projects', label: 'Proyectos', icon: FileText },
+    { id: 'experience', label: 'Mercado Libre AI', icon: Briefcase },
+    { id: 'projects', label: 'Proyectos & Renault', icon: FileText },
+    { id: 'skills', label: 'Tech Radar', icon: Code },
     { id: 'certifications', label: 'Certificaciones', icon: Award },
     { id: 'contact', label: 'Contacto', icon: MessageCircle }
   ];

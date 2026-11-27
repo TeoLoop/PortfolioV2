@@ -1,13 +1,14 @@
 import React, { useEffect } from 'react';
 import Header from './components/Header';
-import Hero from './components/Hero';
-import About from './components/About';
-import Experience from './components/Experience';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
+import HeroBento from './components/HeroBento';
+import AIAgentConsole from './components/AIAgentConsole';
+import MeliDeepDiveSection from './components/MeliDeepDiveSection';
+import InteractiveProjectsBento from './components/InteractiveProjectsBento';
+import InteractiveTechRadar from './components/InteractiveTechRadar';
 import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import NeuralBackground from './components/NeuralBackground';
 import CyberHUD from './components/CyberHUD';
 import NeuralArcadeGame from './components/NeuralArcadeGame';
 import AICopilotModal from './components/AICopilotModal';
@@ -27,7 +28,7 @@ const App = () => {
       document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
       document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
       
-      const card = e.target.closest('.project-card, .cert-card, .stat-card, .code-snippet, .interest-item, .skill-chip, .btn, .meli-team-card, .pipeline-step');
+      const card = e.target.closest('.bento-card, .team-deck-card, .project-grid-card, .hero-project-card, .matrix-skill-item, .stat-card, .btn');
       if (card) {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
@@ -46,22 +47,29 @@ const App = () => {
   return (
     <ThemeProvider>
       <div className="app">
+        {/* Subtle Constellation Vector Particle Background */}
+        <NeuralBackground />
+
+        {/* Global Navigation and Cyber HUD */}
         <Header />
         <CyberHUD />
-        
-        <main>
-          <Hero />
-          <About />
-          <Experience />
-          <Skills />
-          <Projects />
+
+        {/* Main Transformed Experience */}
+        <main style={{ position: 'relative', zIndex: 1 }}>
+          <HeroBento />
+          <div className="container">
+            <AIAgentConsole />
+          </div>
+          <MeliDeepDiveSection />
+          <InteractiveProjectsBento />
+          <InteractiveTechRadar />
           <Certifications />
           <Contact />
         </main>
-        
+
         <Footer />
 
-        {/* Global Interactive Elements */}
+        {/* Modals & Floating Triggers */}
         <NeuralArcadeGame />
         <AICopilotModal />
         <CommandPalette />

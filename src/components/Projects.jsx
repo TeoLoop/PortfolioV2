@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { ExternalLink, Github, ArrowUpRight } from 'lucide-react';
 import cuentokilometros from '../assets/cuentokilometros.png';
 import nomadax from '../assets/nomadax.png';
 import chatgo from '../assets/chatgo.png';
@@ -8,158 +7,207 @@ import movies from '../assets/movies.png';
 import shoppingcart from '../assets/shoppingcart.png';
 import '../styles/Projects.css';
 
-const PROJECTS = [
+const FEATURED_PROJECT = {
+  index: '01',
+  client: 'RENAULT URUGUAY',
+  year: '2024',
+  title: 'Cuento Kilómetros',
+  subtitle: 'Generación de relatos sonoros en tiempo real para viajes en ruta',
+  description:
+    'Producto web desarrollado en colaboración oficial con Renault. Permite a las familias configurar quiénes viajan a bordo, el destino y el modelo de vehículo Renault (Kwid, Duster, Arkana, Oroch) para sintetizar al instante un audio-cuento original adaptado al trayecto mediante modelos generativos de texto y voz.',
+  image: cuentokilometros,
+  stack: ['Next.js', 'React', 'Node.js', 'Generative Audio APIs', 'Tailwind CSS', 'Vercel'],
+  liveUrl: 'https://cuentokilometros.com/'
+};
+
+const ARCHIVE_PROJECTS = [
   {
-    id: 'renault',
-    isHero: true,
-    title: 'Cuento Kilómetros (Renault)',
-    tagline: 'Colaboración oficial con Renault · Generación de Audio con IA',
-    description: 'Plataforma web interactiva desarrollada en colaboración directa con Renault. Diseñada para transformar los viajes familiares mediante Inteligencia Artificial: los usuarios configuran los ocupantes del vehículo y seleccionan su modelo de auto Renault (Kwid, Duster, Arkana), generando al instante audio-cuentos infantiles personalizados en tiempo real.',
-    image: cuentokilometros,
-    technologies: ['React', 'Next.js', 'AI Audio APIs', 'Node.js', 'Tailwind CSS', 'Vercel'],
-    liveUrl: 'https://cuentokilometros.com/'
-  },
-  {
-    id: 'nomadax',
-    title: 'NomadaX — Plataforma de Alojamientos',
-    tagline: 'Inspirada en Airbnb · Arquitectura Fullstack',
-    description: 'Plataforma integral de reservas de hospedaje temporal con panel de administración, gestión de inventario, procesamiento seguro y contenedorización con Docker Compose.',
+    index: '02',
+    year: '2024',
+    title: 'NomadaX',
+    category: 'Fullstack · Reservas',
+    description:
+      'Plataforma de reserva de alojamientos temporales con gestión de disponibilidad, administración de inventario, autenticación y despliegue multi-contenedor.',
     image: nomadax,
-    technologies: ['React', 'Java (Spring Boot)', 'MySQL', 'Docker Compose'],
+    stack: ['Java (Spring Boot)', 'React', 'MySQL', 'Docker Compose'],
     githubUrl: 'https://github.com/TeoLoop/NomadaX'
   },
   {
-    id: 'chatgo',
-    title: 'ChatGo — Mensajería en Tiempo Real',
-    tagline: 'Arquitectura concurrente con WebSockets',
-    description: 'Aplicación de chat interactiva con canales concurrentes, arquitectura orientada a eventos bidireccionales y frontend reactivo en Angular.',
+    index: '03',
+    year: '2024',
+    title: 'Auth Microservice',
+    category: 'Backend · Seguridad',
+    description:
+      'Servicio desacoplado de identidad, emisión y validación de JWT firmados, control de acceso basado en roles (RBAC) y persistencia en PostgreSQL.',
+    image: authservice,
+    stack: ['Java', 'Spring Boot', 'Spring Security', 'JWT', 'PostgreSQL'],
+    githubUrl: 'https://github.com/TeoLoop'
+  },
+  {
+    index: '04',
+    year: '2023',
+    title: 'ChatGo',
+    category: 'Tiempo Real · WebSockets',
+    description:
+      'Sistema de mensajería instantánea orientado a eventos bidireccionales con salas concurrentes, presencia en vivo y cliente reactivo en Angular.',
     image: chatgo,
-    technologies: ['Angular', 'Node.js', 'Socket.IO', 'WebSockets'],
+    stack: ['Node.js', 'Socket.IO', 'WebSockets', 'Angular'],
     githubUrl: 'https://github.com/TeoLoop/ChatGo'
   },
   {
-    id: 'authservice',
-    title: 'Microservicio de Autenticación',
-    tagline: 'Seguridad desacoplada con Spring Security y JWT',
-    description: 'Microservicio desacoplado de autenticación y autorización para ecosistemas de microservicios con tokens JWT cifrados y persistencia relacional.',
-    image: authservice,
-    technologies: ['Java', 'Spring Boot', 'Spring Security', 'JWT', 'PostgreSQL'],
-    githubUrl: 'https://github.com/TeoLoop'
-  },
-  {
-    id: 'movies',
+    index: '05',
+    year: '2023',
     title: 'Movie Discovery',
-    tagline: 'Catálogo asíncrono y recomendaciones',
-    description: 'Plataforma de exploración cinematográfica con consumo de APIs asíncronas, filtrado avanzado y renderizado dinámico.',
+    category: 'Frontend · Catálogo',
+    description:
+      'Explorador cinematográfico asíncrono con búsqueda debounced, filtrado multicriterio y consumo de APIs REST.',
     image: movies,
-    technologies: ['React', 'REST API', 'CSS Modules'],
+    stack: ['React', 'REST API', 'CSS Modules'],
     githubUrl: 'https://github.com/TeoLoop'
   },
   {
-    id: 'shoppingcart',
-    title: 'E-Commerce State Store',
-    tagline: 'Gestor de estado y checkout interactivo',
-    description: 'Simulación de e-commerce con catálogo interactivo, filtros dinámicos, gestión de stock y persistencia de carrito.',
+    index: '06',
+    year: '2023',
+    title: 'Commerce State Engine',
+    category: 'Frontend · Estado',
+    description:
+      'Motor de carrito e inventario con sincronización de stock local, filtros combinados y flujo de compra sin fricción.',
     image: shoppingcart,
-    technologies: ['React', 'JavaScript', 'CSS3'],
+    stack: ['React', 'JavaScript ES6+', 'CSS'],
     githubUrl: 'https://github.com/TeoLoop'
   }
 ];
 
 const Projects = () => {
-  const heroProject = PROJECTS.find(p => p.isHero);
-  const regularProjects = PROJECTS.filter(p => !p.isHero);
+  const [selectedArchive, setSelectedArchive] = useState(0);
 
   return (
-    <section id="projects" className="apple-projects-section">
+    <section id="projects" className="editorial-section">
       <div className="container">
-        <div className="section-header-block">
-          <span className="section-tag">Proyectos Seleccionados</span>
-          <h2 className="section-headline">Casos de Éxito & Soluciones</h2>
-          <p className="section-subhead">
-            Desde colaboraciones corporativas con marcas internacionales como <strong>Renault</strong>, hasta microservicios y plataformas escalables.
-          </p>
-        </div>
+        <div className="editorial-grid">
+          <aside className="section-sidebar">
+            <span className="section-index">§ 03 — Obra Seleccionada</span>
+            <h2 className="section-title">Proyectos &amp; Producción</h2>
+            <p className="section-note">
+              Lanzamientos comerciales junto a marcas internacionales y repositorios de arquitectura abierta.
+            </p>
+          </aside>
 
-        {/* HERO PROJECT: RENAULT */}
-        {heroProject && (
-          <div className="apple-card hero-project-display">
-            <div className="hero-proj-info">
-              <span className="hero-proj-tag">{heroProject.tagline}</span>
-              <h3 className="hero-proj-title">{heroProject.title}</h3>
-              <p className="hero-proj-desc">{heroProject.description}</p>
-
-              <div className="hero-proj-techs">
-                {heroProject.technologies.map((t, i) => (
-                  <span key={i} className="proj-tech-pill">{t}</span>
-                ))}
+          <div className="projects-body">
+            {/* Featured Commercial Work: Renault */}
+            <article className="featured-dossier">
+              <div className="dossier-top-bar">
+                <span className="dossier-ref">
+                  CASO DESTACADO // {FEATURED_PROJECT.index} — {FEATURED_PROJECT.client}
+                </span>
+                <span className="dossier-year">{FEATURED_PROJECT.year}</span>
               </div>
 
-              <div className="hero-proj-actions">
-                <a
-                  href={heroProject.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-apple-primary"
-                >
-                  <span>Visitar Plataforma</span>
-                  <ArrowUpRight size={16} />
-                </a>
-              </div>
-            </div>
-
-            <div className="hero-proj-image-box">
-              <img src={heroProject.image} alt={heroProject.title} className="hero-proj-img" />
-            </div>
-          </div>
-        )}
-
-        {/* REGULAR PROJECTS GRID */}
-        <div className="projects-apple-grid">
-          {regularProjects.map((project) => (
-            <div key={project.id} className="apple-card project-apple-card">
-              <div className="card-media-wrap">
-                <img src={project.image} alt={project.title} className="card-media-img" />
+              <div className="dossier-figure-wrap">
+                <img
+                  src={FEATURED_PROJECT.image}
+                  alt={FEATURED_PROJECT.title}
+                  className="dossier-img"
+                />
               </div>
 
-              <div className="card-details-wrap">
-                <span className="card-tagline">{project.tagline}</span>
-                <h4 className="card-title">{project.title}</h4>
-                <p className="card-description">{project.description}</p>
+              <div className="dossier-content">
+                <div className="dossier-header-row">
+                  <div>
+                    <h3 className="dossier-title">{FEATURED_PROJECT.title}</h3>
+                    <p className="dossier-subtitle">{FEATURED_PROJECT.subtitle}</p>
+                  </div>
+                  <a
+                    href={FEATURED_PROJECT.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-ink"
+                  >
+                    cuentokilometros.com ↗
+                  </a>
+                </div>
 
-                <div className="card-tech-strip">
-                  {project.technologies.map((tech, i) => (
-                    <span key={i} className="proj-tech-pill">{tech}</span>
+                <p className="dossier-desc">{FEATURED_PROJECT.description}</p>
+
+                <div className="dossier-stack">
+                  {FEATURED_PROJECT.stack.map((item, i) => (
+                    <span key={i} className="exp-tech-code">
+                      {item}
+                    </span>
                   ))}
                 </div>
+              </div>
+            </article>
 
-                <div className="card-action-bar">
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="card-link-item"
-                    >
-                      <Github size={15} />
-                      <span>Ver Código</span>
-                    </a>
-                  )}
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="card-link-item live-link"
-                    >
-                      <span>Ver Proyecto</span>
-                      <ArrowUpRight size={14} />
-                    </a>
-                  )}
+            {/* Technical Archive Index with Preview */}
+            <div className="archive-block">
+              <div className="archive-block-header">
+                <span className="archive-heading-mono">ARCHIVO DE REPOSITORIOS &amp; PROTOTIPOS (02 — 06)</span>
+                <span className="archive-hint-mono">Selecciona una fila para previsualizar captura</span>
+              </div>
+
+              <div className="archive-split">
+                <div className="archive-list">
+                  {ARCHIVE_PROJECTS.map((proj, idx) => {
+                    const isSelected = selectedArchive === idx;
+                    return (
+                      <div
+                        key={proj.index}
+                        className={`archive-row ${isSelected ? 'is-selected' : ''}`}
+                        onMouseEnter={() => setSelectedArchive(idx)}
+                        onClick={() => setSelectedArchive(idx)}
+                      >
+                        <div className="archive-row-head">
+                          <span className="arch-idx">{proj.index}</span>
+                          <h4 className="arch-title">{proj.title}</h4>
+                          <span className="arch-cat">{proj.category}</span>
+                          <a
+                            href={proj.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="arch-link"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            GitHub ↗
+                          </a>
+                        </div>
+                        <p className="arch-desc">{proj.description}</p>
+                        <div className="arch-stack">
+                          {proj.stack.map((t, i) => (
+                            <span key={i}>{t}</span>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
+
+                <figure className="archive-preview-pane">
+                  <div className="preview-frame">
+                    <img
+                      src={ARCHIVE_PROJECTS[selectedArchive].image}
+                      alt={ARCHIVE_PROJECTS[selectedArchive].title}
+                      className="preview-img"
+                    />
+                  </div>
+                  <figcaption className="preview-caption">
+                    <span>
+                      FIG. {ARCHIVE_PROJECTS[selectedArchive].index} —{' '}
+                      {ARCHIVE_PROJECTS[selectedArchive].title}
+                    </span>
+                    <a
+                      href={ARCHIVE_PROJECTS[selectedArchive].githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-link"
+                    >
+                      Ver repositorio ↗
+                    </a>
+                  </figcaption>
+                </figure>
               </div>
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>

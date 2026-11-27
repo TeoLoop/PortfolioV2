@@ -1,27 +1,39 @@
 import React, { useState, useEffect } from 'react';
-import { Sun, Moon, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import '../styles/Header.css';
 
 const Header = () => {
   const { darkMode, toggleTheme, activeSection, setActiveSection } = useTheme();
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [mvdTime, setMvdTime] = useState('');
 
   const navItems = [
-    { id: 'about', label: 'Sobre mí' },
-    { id: 'meli-story', label: 'Mercado Libre' },
-    { id: 'projects', label: 'Proyectos' },
-    { id: 'skills', label: 'Habilidades' },
-    { id: 'contact', label: 'Contacto' }
+    { id: 'meli-story', num: '01', label: 'Mercado Libre' },
+    { id: 'experience', num: '02', label: 'Trayectoria' },
+    { id: 'projects', num: '03', label: 'Proyectos' },
+    { id: 'skills', num: '04', label: 'Stack' },
+    { id: 'contact', num: '05', label: 'Contacto' }
   ];
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+    const updateClock = () => {
+      try {
+        const now = new Date();
+        const formatter = new Intl.DateTimeFormat('es-UY', {
+          timeZone: 'America/Montevideo',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        });
+        setMvdTime(formatter.format(now));
+      } catch {
+        setMvdTime('UTC-3');
+      }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    updateClock();
+    const timer = setInterval(updateClock, 30000);
+    return () => clearInterval(timer);
   }, []);
 
   const scrollTo = (id) => {
@@ -34,68 +46,78 @@ const Header = () => {
   };
 
   return (
-    <header className={`apple-nav ${isScrolled ? 'scrolled' : ''}`}>
-      <div className="container nav-container">
-        {/* Brand */}
-        <div className="nav-brand" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-          <span className="brand-name">Mateo López</span>
-          <span className="brand-badge">Software Engineer</span>
+    <header className="editorial-header">
+      <div className="container header-inner">
+        <div className="header-left">
+          <button
+            type="button"
+            className="brand-mark"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
+            <span className="brand-author">Mateo López</span>
+            <span className="brand-sep">/</span>
+            <span className="brand-loc">MVD {mvdTime && `· ${mvdTime}`}</span>
+          </button>
         </div>
 
-        {/* Desktop Links */}
-        <nav className="nav-menu-desktop">
+        <nav className="header-nav-desktop" aria-label="Navegación principal">
           {navItems.map((item) => (
             <button
               key={item.id}
+              type="button"
               onClick={() => scrollTo(item.id)}
-              className={`nav-item-btn ${activeSection === item.id ? 'active' : ''}`}
+              className={`header-link ${activeSection === item.id ? 'is-active' : ''}`}
             >
-              {item.label}
+              <span className="link-num">{item.num}</span>
+              <span>{item.label}</span>
             </button>
           ))}
         </nav>
 
-        {/* Action Controls */}
-        <div className="nav-actions">
-          <a href="/MateoLopezCV.pdf" download className="nav-cv-btn">
-            <span>CV</span>
-            <ArrowUpRight size={14} />
+        <div className="header-right">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="theme-switch-txt"
+            aria-label="Cambiar tema de color"
+          >
+            [{darkMode ? 'Papel' : 'Carbón'}]
+          </button>
+
+          <a href="/MateoLopezCV.pdf" download className="cv-index-link">
+            CV.pdf ↗
           </a>
 
           <button
-            onClick={toggleTheme}
-            className="nav-theme-btn"
-            aria-label="Toggle theme"
-          >
-            {darkMode ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
-
-          <button
+            type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="nav-mobile-btn"
-            aria-label="Toggle menu"
+            className="mobile-toggle-btn"
+            aria-label="Abrir menú"
           >
-            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="nav-mobile-dropdown">
-          <div className="container mobile-links-list">
+        <div className="header-mobile-drawer">
+          <div className="container mobile-drawer-inner">
             {navItems.map((item) => (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => scrollTo(item.id)}
-                className="mobile-link-item"
+                className="mobile-drawer-link"
               >
-                {item.label}
+                <span className="link-num">{item.num}</span>
+                <span>{item.label}</span>
               </button>
             ))}
-            <a href="/MateoLopezCV.pdf" download className="mobile-cv-item">
-              Descargar CV (PDF)
-            </a>
+            <div className="mobile-drawer-footer">
+              <a href="/MateoLopezCV.pdf" download className="cv-index-link">
+                Descargar CV (PDF) ↗
+              </a>
+            </div>
           </div>
         </div>
       )}

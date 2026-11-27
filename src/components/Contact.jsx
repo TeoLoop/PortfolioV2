@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, MessageCircle, Linkedin, Github, CheckCircle, AlertCircle } from 'lucide-react';
-import '../styles/Contact.css'
 import emailjs from 'emailjs-com';
-
+import '../styles/Contact.css';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -13,52 +11,19 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const contactInfo = [
-    {
-      icon: <Mail size={24} />,
-      label: 'Email',
-      value: 'matelopez2830@gmail.com',
-      link: 'mailto:matelopez2830@gmail.com'
-    },
-    {
-      icon: <Phone size={24} />,
-      label: 'Teléfono',
-      value: '+598 (95) 744-084',
-      link: 'tel:+59895744084'
-    },
-    {
-      icon: <MapPin size={24} />,
-      label: 'Ubicación',
-      value: 'Montevideo, Uruguay',
-      link: 'https://maps.google.com/?q=Montevideo,Uruguay'
-    }
-  ];
-
-  const socialLinks = [
-    {
-      icon: <Linkedin size={20} />,
-      label: 'LinkedIn',
-      url: 'https://linkedin.com/in/mateolopez',
-      color: '#0077B5'
-    },
-    {
-      icon: <Github size={20} />,
-      label: 'GitHub',
-      url: 'https://github.com/TeoLoop',
-      color: '#333'
-    },
-    {
-      icon: <MessageCircle size={20} />,
-      label: 'WhatsApp',
-      url: 'https://wa.me/+59895744084',
-      color: '#25D366'
-    }
-  ];
+  const handleCopyEmail = () => {
+    try {
+      navigator.clipboard.writeText('matelopez2830@gmail.com');
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2500);
+    } catch {}
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value
     }));
@@ -67,7 +32,7 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-  
+
     const templateParams = {
       name: formData.name,
       email: formData.email,
@@ -75,8 +40,7 @@ const Contact = () => {
       message: formData.message,
       time: new Date().toLocaleString('es-UY')
     };
-    
-  
+
     try {
       await emailjs.send(
         'service_6kvnydr',
@@ -98,74 +62,98 @@ const Contact = () => {
   const isFormValid = formData.name && formData.email && formData.message;
 
   return (
-    <section id="contact" className="section section-alt">
+    <section id="contact" className="editorial-section">
       <div className="container">
-        <div className="section-header">
-          <h2 className="heading-2 mb-4">
-            <span className="text-accent">06.</span> Contacto
-          </h2>
-          <p className="text-large text-secondary mb-8">
-            ¿Tienes un proyecto en mente? Me encantaría escuchar de ti
-          </p>
-        </div>
+        <div className="editorial-grid">
+          <aside className="section-sidebar">
+            <span className="section-index">§ 06 — Correspondencia</span>
+            <h2 className="section-title">Contacto directo</h2>
+            <p className="section-note">
+              Disponible para conversaciones técnicas, arquitectura de sistemas y colaboraciones selectas.
+            </p>
+          </aside>
 
-        <div className="contact-content">
-          <div className="contact-info">
-            <div className="info-card">
-              <h3 className="heading-3 mb-6">Hablemos</h3>
-              <p className="text-base text-secondary mb-8">
-                Estoy siempre abierto a discutir nuevas oportunidades, 
-                proyectos interesantes o simplemente charlar sobre tecnología.
+          <div className="contact-layout">
+            {/* Left Direct Channels */}
+            <div className="contact-channels">
+              <p className="contact-intro">
+                La vía más rápida es por correo electrónico o LinkedIn. También podés dejar un mensaje directo en el formulario adjunto.
               </p>
 
-              <div className="contact-details">
-                {contactInfo.map((info, index) => (
-                  <a
-                    key={index}
-                    href={info.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-item"
-                  >
-                    <div className="contact-icon">
-                      {info.icon}
-                    </div>
-                    <div className="contact-text">
-                      <span className="contact-label">{info.label}</span>
-                      <span className="contact-value">{info.value}</span>
-                    </div>
-                  </a>
-                ))}
-              </div>
+              <dl className="channels-ledger">
+                <div className="channel-row">
+                  <dt>CORREO</dt>
+                  <dd>
+                    <a href="mailto:matelopez2830@gmail.com" className="inline-link">
+                      matelopez2830@gmail.com
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="copy-btn-mini"
+                    >
+                      [{copiedEmail ? 'Copiado' : 'Copiar'}]
+                    </button>
+                  </dd>
+                </div>
 
-              <div className="social-links">
-                <h4 className="social-title">Sígueme en:</h4>
-                <div className="social-grid">
-                  {socialLinks.map((social, index) => (
+                <div className="channel-row">
+                  <dt>TELÉFONO / WA</dt>
+                  <dd>
                     <a
-                      key={index}
-                      href={social.url}
+                      href="https://wa.me/+59895744084"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="social-link"
-                      style={{ '--social-color': social.color }}
+                      className="inline-link"
                     >
-                      {social.icon}
+                      +598 95 744 084 ↗
                     </a>
-                  ))}
+                  </dd>
                 </div>
-              </div>
-            </div>
-          </div>
 
-          <div className="contact-form-container">
-            <form onSubmit={handleSubmit} className="contact-form">
-              <h3 className="heading-3 mb-6">Envíame un mensaje</h3>
-              
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="name" className="form-label">
-                    Nombre *
+                <div className="channel-row">
+                  <dt>LINKEDIN</dt>
+                  <dd>
+                    <a
+                      href="https://www.linkedin.com/in/lopezmateo/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-link"
+                    >
+                      linkedin.com/in/lopezmateo ↗
+                    </a>
+                  </dd>
+                </div>
+
+                <div className="channel-row">
+                  <dt>GITHUB</dt>
+                  <dd>
+                    <a
+                      href="https://github.com/TeoLoop"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-link"
+                    >
+                      github.com/TeoLoop ↗
+                    </a>
+                  </dd>
+                </div>
+
+                <div className="channel-row">
+                  <dt>BASE</dt>
+                  <dd>Montevideo, Uruguay (UTC-3)</dd>
+                </div>
+              </dl>
+            </div>
+
+            {/* Right Minimal Editorial Form */}
+            <form onSubmit={handleSubmit} className="editorial-form">
+              <div className="form-header-mono">DESPACHO DE MENSAJE</div>
+
+              <div className="form-grid-2">
+                <div className="field-block">
+                  <label htmlFor="name" className="field-label">
+                    NOMBRE *
                   </label>
                   <input
                     type="text"
@@ -173,15 +161,15 @@ const Contact = () => {
                     name="name"
                     value={formData.name}
                     onChange={handleInputChange}
-                    className="form-input"
+                    className="field-input"
                     placeholder="Tu nombre"
                     required
                   />
                 </div>
 
-                <div className="form-group">
-                  <label htmlFor="email" className="form-label">
-                    Email *
+                <div className="field-block">
+                  <label htmlFor="email" className="field-label">
+                    CORREO *
                   </label>
                   <input
                     type="email"
@@ -189,16 +177,16 @@ const Contact = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className="form-input"
-                    placeholder="tu@email.com"
+                    className="field-input"
+                    placeholder="nombre@dominio.com"
                     required
                   />
                 </div>
               </div>
 
-              <div className="form-group">
-                <label htmlFor="subject" className="form-label">
-                  Asunto
+              <div className="field-block">
+                <label htmlFor="subject" className="field-label">
+                  ASUNTO
                 </label>
                 <input
                   type="text"
@@ -206,86 +194,43 @@ const Contact = () => {
                   name="subject"
                   value={formData.subject}
                   onChange={handleInputChange}
-                  className="form-input"
-                  placeholder="¿De qué quieres hablar?"
+                  className="field-input"
+                  placeholder="Contexto o motivo de contacto"
                 />
               </div>
 
-              <div className="form-group">
-                <label htmlFor="message" className="form-label">
-                  Mensaje *
+              <div className="field-block">
+                <label htmlFor="message" className="field-label">
+                  MENSAJE *
                 </label>
                 <textarea
                   id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleInputChange}
-                  className="form-textarea"
-                  placeholder="Cuéntame sobre tu proyecto..."
-                  rows="5"
+                  className="field-textarea"
+                  placeholder="Escribí tu consulta..."
+                  rows="4"
                   required
                 />
               </div>
 
               {submitStatus && (
-                <div className={`form-status ${submitStatus}`}>
-                  {submitStatus === 'success' ? (
-                    <>
-                      <CheckCircle size={20} />
-                      <span>¡Mensaje enviado correctamente! Te responderé pronto.</span>
-                    </>
-                  ) : (
-                    <>
-                      <AlertCircle size={20} />
-                      <span>Error al enviar el mensaje. Por favor, intenta de nuevo.</span>
-                    </>
-                  )}
+                <div className={`dispatch-status ${submitStatus}`}>
+                  {submitStatus === 'success'
+                    ? 'Mensaje recibido. Te responderé a la brevedad.'
+                    : 'No se pudo enviar el formulario. Podés escribir directamente a matelopez2830@gmail.com.'}
                 </div>
               )}
 
               <button
                 type="submit"
                 disabled={!isFormValid || isSubmitting}
-                className="form-submit"
+                className="btn-ink submit-btn"
               >
-                {isSubmitting ? (
-                  <>
-                    <div className="spinner" />
-                    Enviando...
-                  </>
-                ) : (
-                  <>
-                    <Send size={20} />
-                    Enviar mensaje
-                  </>
-                )}
+                {isSubmitting ? 'Enviando...' : 'Enviar mensaje →'}
               </button>
             </form>
-          </div>
-        </div>
-
-        <div className="contact-cta">
-          <div className="cta-content">
-            <h3 className="heading-3 mb-4">¿Prefieres una llamada rápida?</h3>
-            <p className="text-base text-secondary mb-6">
-              Si tienes prisa o prefieres hablar directamente, 
-              no dudes en llamarme o enviarme un mensaje por WhatsApp.
-            </p>
-            <div className="cta-buttons">
-              <a href="tel:+59895744084" className="btn btn-primary">
-                <Phone size={20} />
-                Llamar ahora
-              </a>
-              <a 
-                href="https://wa.me/+59895744084" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-              >
-                <MessageCircle size={20} />
-                WhatsApp
-              </a>
-            </div>
           </div>
         </div>
       </div>

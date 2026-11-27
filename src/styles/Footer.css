@@ -1,288 +1,55 @@
-.footer {
-    background-color: var(--bg-primary);
-    border-top: 1px solid var(--border-color);
-    color: var(--text-secondary);
-    padding: 4rem 0 0;
-    position: relative;
-    overflow: hidden;
-  }
+/* Minimal Editorial Colophon Footer */
 
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1rem;
-    position: relative;
-    z-index: 1;
-  }
+.colophon-footer {
+  border-top: 1px solid var(--border-strong);
+  padding: 2rem 0;
+  background-color: var(--bg-primary);
+}
 
-  .footer-content {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    margin-bottom: 3rem;
-  }
+.colophon-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
 
-  @media (min-width: 768px) {
-    .footer-content {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
+.colophon-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+}
 
-  @media (min-width: 1024px) {
-    .footer-content {
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-    }
-  }
+.colophon-author {
+  color: var(--text-primary);
+  font-weight: 500;
+}
 
-  .footer-section {
-    animation: fadeInUp 0.6s ease-out forwards;
-  }
+.colophon-sep,
+.colophon-note,
+.colophon-type {
+  color: var(--text-tertiary);
+}
 
-  .footer-main {
-    max-width: 400px;
-  }
+.colophon-right {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+}
 
-  .footer-logo {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
-  }
+.top-jump-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  padding: 0;
+}
 
-  .logo-text {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  .footer-description {
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin-bottom: 2rem;
-    font-size: 0.9rem;
-  }
-
-  .footer-technologies {
-    margin-bottom: 1.5rem;
-  }
-
-  .tech-label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 0.75rem;
-    color: var(--text-primary);
-    font-size: 0.85rem;
-  }
-
-  .tech-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .tech-item {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    padding: 0.25rem 0.6rem;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    transition: all 0.2s ease;
-  }
-
-  .tech-item:hover {
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
-    background-color: var(--bg-primary);
-    transform: translateY(-1px);
-  }
-
-  .footer-title {
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 1.25rem;
-    color: var(--text-primary);
-  }
-
-  .footer-links {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .footer-link {
-    background: none;
-    border: none;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    padding: 0;
-    font-size: 0.875rem;
-    text-align: left;
-  }
-
-  .footer-link:hover {
-    color: var(--accent-primary);
-    transform: translateX(2px);
-  }
-
-  .footer-text {
-    color: var(--text-secondary);
-    margin-bottom: 1.5rem;
-    line-height: 1.5;
-    font-size: 0.875rem;
-  }
-
-  .social-links {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
-  }
-
-  .social-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    color: var(--text-secondary) !important;
-    text-decoration: none;
-    transition: all 0.2s ease;
-  }
-
-  .social-link:hover {
-    border-color: var(--accent-primary);
-    color: var(--accent-primary) !important;
-    background-color: var(--bg-primary);
-    transform: translateY(-2px);
-  }
-
-  .contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .contact-item {
-    display: flex;
-    align-items: center;
-    color: var(--text-secondary);
-    font-size: 0.875rem;
-  }
-
-  .footer-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    background-color: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    color: var(--text-primary);
-    padding: 0.6rem 1.2rem;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    margin-bottom: 2rem;
-    font-size: 0.85rem;
-    font-weight: 500;
-  }
-
-  .footer-cta:hover {
-    border-color: var(--border-hover);
-    background-color: var(--bg-primary);
-    transform: translateY(-1px);
-  }
-
-  .footer-stats {
-    display: flex;
-    gap: 1.5rem;
-  }
-
-  .stat {
-    text-align: center;
-  }
-
-  .stat-number {
-    display: block;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 0.15rem;
-  }
-
-  .stat-label {
-    font-size: 0.75rem;
-    color: var(--text-tertiary);
-  }
-
-  .footer-bottom {
-    border-top: 1px solid var(--border-color);
-    padding: 2rem 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-
-  @media (min-width: 768px) {
-    .footer-bottom {
-      flex-direction: row;
-      justify-content: space-between;
-    }
-  }
-
-  .footer-copyright {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--text-tertiary);
-    font-size: 0.85rem;
-  }
-
-  .scroll-to-top {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .scroll-to-top:hover {
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
-    background-color: var(--bg-primary);
-    transform: translateY(-2px);
-  }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @media (min-width: 640px) {
-    .container {
-      padding: 0 1.5rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .container {
-      padding: 0 2rem;
-    }
-  }
+.top-jump-btn:hover {
+  color: var(--accent-primary);
+}

@@ -1,153 +1,135 @@
-import React, { useState } from 'react';
-import { Calendar, MapPin, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import React from 'react';
 import '../styles/Experience.css';
 
 const EXPERIENCES = [
   {
+    period: '2024 — PRESENTE',
     company: 'Mercado Libre',
     role: 'Software Engineer · AI & Platform Architecture',
-    period: '2024 — Presente',
-    location: 'Montevideo, Uruguay (Híbrido)',
-    type: 'Tiempo completo',
-    summary: 'Diseño e implementación de sistemas de Inteligencia Artificial de alta exigencia para la plataforma de comercio electrónico líder de América Latina. Trayectoria en 2 equipos de ingeniería estratégica:',
-    pillars: [
+    location: 'Montevideo, UY (Híbrido)',
+    summary:
+      'Ingeniería de sistemas distribuidos e inteligencia artificial en dos equipos estratégicos de la plataforma de comercio electrónico más grande de América Latina.',
+    notes: [
       {
-        title: 'Equipo 01: Búsqueda Semántica & Recuperación Vectorial',
-        desc: 'Evolución del motor de búsqueda de Mercado Libre de coincidencia de texto a espacios vectoriales densos con embeddings. Implementación y optimización de bases de datos vectoriales (pgvector & Qdrant) con índices HNSW para búsqueda semántica masiva con latencias sub-30ms p99.'
+        label: 'Recuperación Semántica',
+        text: 'Transición de búsqueda léxica a espacios vectoriales densos. Diseño y optimización de índices HNSW en pgvector y Qdrant para recuperación de alta fidelidad con latencias p99 < 30ms.'
       },
       {
-        title: 'Equipo 02: Plataforma de Agentes Autónomos & Modelos SOTA',
-        desc: 'Diseño de loops agénticos autónomos con llamadas estructuradas a herramientas (Tool Calling) y auto-reflexión. Orquestación de modelos de vanguardia (Claude, Gemini, DeepSeek) bajo rigurosas prácticas de Spec-Driven Development (SDD) y Test-Driven Development (TDD) con más del 95% de cobertura.'
+        label: 'Plataforma Agéntica',
+        text: 'Arquitectura de loops agénticos autónomos con tool-calling tipado, orquestando modelos SOTA (Claude, Gemini, DeepSeek) bajo contratos formales de Spec-Driven Development (SDD) y TDD (>95% cobertura).'
       },
       {
-        title: 'Arquitectura Backend & Microservicios a Escala',
-        desc: 'Desarrollo de microservicios resilientes de baja latencia en Go y Java (Spring Boot), operando sobre clústeres Kubernetes con mensajería distribuida ante picos masivos de demanda en América Latina.'
+        label: 'Servicios Core',
+        text: 'Construcción y operación de microservicios de baja latencia en Go y Java (Spring Boot) desplegados sobre Kubernetes.'
       }
     ],
-    technologies: ['Vector Embeddings', 'pgvector', 'Qdrant', 'Loops Agénticos', 'SDD & TDD', 'Claude 3.5 & Gemini', 'Go', 'Java (Spring Boot)', 'Kubernetes', 'Docker']
+    stack: ['Go', 'Java (Spring Boot)', 'pgvector', 'Qdrant', 'HNSW', 'Agentic Loops', 'SDD / TDD', 'Kubernetes']
   },
   {
+    period: '2023 — 2024',
     company: 'Antel',
     role: 'Software Developer',
-    period: '2023 — 2024',
-    location: 'Montevideo, Uruguay',
-    type: 'Tiempo completo',
-    summary: 'Desarrollo y mantenimiento de aplicaciones empresariales de alta disponibilidad con microservicios Java (Spring Boot) y React.js.',
-    achievements: [
-      'Lideré el diseño e implementación de pipelines CI/CD automatizados para despliegues en Kubernetes y Docker.',
-      'Desarrollo de APIs RESTful de alto rendimiento y optimización de datos con Solr y PostgreSQL.',
-      'Participación activa en squads ágiles bajo estándares estrictos de testing y arquitectura limpia.'
+    location: 'Montevideo, UY',
+    summary:
+      'Desarrollo de servicios backend y aplicaciones empresariales de alta disponibilidad para la principal empresa de telecomunicaciones de Uruguay.',
+    notes: [
+      {
+        label: 'CI/CD & Contenedores',
+        text: 'Diseño e implementación de pipelines automatizados de integración y despliegue continuo hacia clústeres Kubernetes y entornos Docker.'
+      },
+      {
+        label: 'Búsqueda & APIs',
+        text: 'Construcción de servicios RESTful en Java (Spring Boot), indexación con Apache Solr y persistencia transaccional en PostgreSQL.'
+      }
     ],
-    technologies: ['Java', 'Spring Boot', 'React.js', 'Kubernetes', 'Docker', 'Solr', 'PostgreSQL', 'CI/CD']
+    stack: ['Java', 'Spring Boot', 'React', 'Apache Solr', 'PostgreSQL', 'Docker', 'Kubernetes', 'CI/CD']
   },
   {
+    period: '2022 — 2023',
     company: 'Codere',
     role: 'Implementador de Software',
-    period: '2022 — 2023',
-    location: 'Montevideo, Uruguay',
-    type: 'Tiempo completo',
-    summary: 'Implementación y soporte de soluciones corporativas, optimización de consultas en bases de datos y control de calidad de software.',
-    achievements: [
-      'Optimización de consultas complejas en SQL Server mejorando la eficiencia transaccional en un 15%.',
-      'Ejecución de pruebas funcionales y de carga con Postman, JMeter y SoapUI, reduciendo errores en producción.',
-      'Gestión de infraestructura Windows Server asegurando alta disponibilidad operativa.'
+    location: 'Montevideo, UY',
+    summary:
+      'Operación de sistemas transaccionales, optimización de bases de datos relacionales y aseguramiento de calidad en producción.',
+    notes: [
+      {
+        label: 'Rendimiento SQL',
+        text: 'Refactorización de consultas y planes de ejecución en SQL Server, reduciendo tiempos de respuesta transaccional en un 15%.'
+      },
+      {
+        label: 'Pruebas de Carga',
+        text: 'Automatización de pruebas funcionales y de estrés mediante JMeter, SoapUI y Postman sobre infraestructura Windows Server.'
+      }
     ],
-    technologies: ['SQL Server', 'JavaScript', 'WebServices', 'Postman', 'JMeter', 'Windows Server']
+    stack: ['SQL Server', 'JavaScript', 'JMeter', 'SoapUI', 'Postman', 'Windows Server']
   },
   {
-    company: 'Freelance & Consultoría',
-    role: 'Full Stack & AI Engineer',
-    period: '2021 — Presente',
+    period: '2021 — PRESENTE',
+    company: 'Consultoría & Producto',
+    role: 'Full Stack & AI Engineer (Independiente)',
     location: 'Remoto',
-    type: 'Freelance',
-    summary: 'Desarrollo de soluciones fullstack a medida e integraciones de IA para marcas corporativas y clientes internacionales.',
-    achievements: [
-      'Diseñé y desarrollé la plataforma \'Cuento Kilómetros\' en conjunto directo con Renault, integrando IA para generación de audio-cuentos personalizados según ocupantes y modelo de auto.',
-      'Construcción y despliegue de aplicaciones web de alto rendimiento en React, Next.js y Node.js.'
+    summary:
+      'Diseño y entrega de plataformas web a medida e integraciones de IA generativa para marcas comerciales.',
+    notes: [
+      {
+        label: 'Renault (Cuento Kilómetros)',
+        text: 'Desarrollo integral junto a Renault de una plataforma interactiva que genera audio-cuentos infantiles personalizados con IA según los pasajeros y el modelo de vehículo.'
+      },
+      {
+        label: 'Arquitectura Web',
+        text: 'Desarrollo end-to-end y despliegue de productos digitales en Next.js, React y Node.js.'
+      }
     ],
-    technologies: ['React', 'Next.js', 'Node.js', 'AI Audio APIs', 'Tailwind CSS', 'Vercel']
+    stack: ['Next.js', 'React', 'Node.js', 'AI Audio APIs', 'Vercel']
   }
 ];
 
 const Experience = () => {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const current = EXPERIENCES[activeIdx];
-
   return (
-    <section id="experience" className="apple-experience-section">
+    <section id="experience" className="editorial-section">
       <div className="container">
-        <div className="section-header-block">
-          <span className="section-tag">Trayectoria Profesional</span>
-          <h2 className="section-headline">Experiencia & Arquitectura</h2>
-          <p className="section-subhead">
-            Construyendo software de misión crítica a escala masiva, liderando iniciativas de inteligencia artificial y microservicios resilientes.
-          </p>
-        </div>
+        <div className="editorial-grid">
+          <aside className="section-sidebar">
+            <span className="section-index">§ 02 — Historial</span>
+            <h2 className="section-title">Trayectoria profesional</h2>
+            <p className="section-note">
+              Registro cronológico de roles en ingeniería de plataforma, banca/telecomunicaciones y consultoría.
+            </p>
+          </aside>
 
-        {/* Company Tab Switcher */}
-        <div className="experience-tabs-strip">
-          {EXPERIENCES.map((exp, idx) => (
-            <button
-              key={idx}
-              onClick={() => setActiveIdx(idx)}
-              className={`exp-strip-tab ${activeIdx === idx ? 'active' : ''}`}
-            >
-              <span className="tab-company-title">{exp.company}</span>
-              <span className="tab-period-subtitle">{exp.period}</span>
-            </button>
-          ))}
-        </div>
+          <div className="exp-ledger">
+            {EXPERIENCES.map((exp, idx) => (
+              <article key={idx} className="exp-entry">
+                <div className="exp-entry-meta">
+                  <span className="exp-period">{exp.period}</span>
+                  <span className="exp-location">{exp.location}</span>
+                </div>
 
-        {/* Active Experience Card */}
-        <div className="apple-card experience-detail-card">
-          <div className="exp-card-header">
-            <div>
-              <h3 className="exp-role-title">{current.role}</h3>
-              <div className="exp-company-subtitle">
-                <span>{current.company}</span>
-                <span className="divider">·</span>
-                <span className="exp-type-tag">{current.type}</span>
-              </div>
-            </div>
+                <div className="exp-entry-main">
+                  <header className="exp-entry-header">
+                    <h3 className="exp-company">{exp.company}</h3>
+                    <span className="exp-role">{exp.role}</span>
+                  </header>
 
-            <div className="exp-meta-group">
-              <span className="meta-text"><Calendar size={14} /> {current.period}</span>
-              <span className="meta-text"><MapPin size={14} /> {current.location}</span>
-            </div>
-          </div>
+                  <p className="exp-summary">{exp.summary}</p>
 
-          <p className="exp-summary-text">{current.summary}</p>
+                  <ul className="exp-notes-list">
+                    {exp.notes.map((n, i) => (
+                      <li key={i} className="exp-note-item">
+                        <span className="note-tag">{n.label}:</span> {n.text}
+                      </li>
+                    ))}
+                  </ul>
 
-          {/* Pillars for Mercado Libre */}
-          {current.pillars ? (
-            <div className="exp-pillars-list">
-              {current.pillars.map((pillar, i) => (
-                <div key={i} className="pillar-item">
-                  <div className="pillar-indicator">
-                    <CheckCircle2 size={16} className="text-accent" />
-                  </div>
-                  <div>
-                    <h4 className="pillar-heading">{pillar.title}</h4>
-                    <p className="pillar-body">{pillar.desc}</p>
+                  <div className="exp-stack-row">
+                    {exp.stack.map((tech, i) => (
+                      <span key={i} className="exp-tech-code">
+                        {tech}
+                      </span>
+                    ))}
                   </div>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="exp-achievements-list">
-              {current.achievements.map((ach, i) => (
-                <div key={i} className="achievement-line">
-                  <span className="ach-bullet">▸</span>
-                  <span>{ach}</span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Tech tags */}
-          <div className="exp-tech-strip">
-            {current.technologies.map((t, i) => (
-              <span key={i} className="tech-minimal-pill">{t}</span>
+              </article>
             ))}
           </div>
         </div>

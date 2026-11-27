@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import MeliInteractiveStory from './components/MeliInteractiveStory';
@@ -12,17 +12,6 @@ import { ThemeProvider } from './context/ThemeContext';
 import './styles/globals.css';
 
 const App = () => {
-  useEffect(() => {
-    // Subtle mouse position tracking for card spotlight reflections
-    const handleMouseMove = (e) => {
-      document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-      document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
-    };
-    
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
   return (
     <ThemeProvider>
       <div className="app">

@@ -11,12 +11,15 @@ export const useTheme = () => {
 };
 
 export const ThemeProvider = ({ children }) => {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark') return true;
+      if (saved === 'light') return false;
+    } catch (e) {}
+    return false; // Default to Warm Archival Paper light mode for editorial distinction
+  });
   const [activeSection, setActiveSection] = useState('about');
-
-  useEffect(() => {
-    document.documentElement.classList.add('dark');
-  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);

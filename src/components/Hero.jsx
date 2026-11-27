@@ -1,5 +1,4 @@
 import React from 'react';
-import { Download, ArrowUpRight, Github, Linkedin, Mail, MapPin, Sparkles } from 'lucide-react';
 import FotoPerfil from '../assets/FP.jpg';
 import '../styles/Hero.css';
 
@@ -9,99 +8,127 @@ const Hero = () => {
   };
 
   return (
-    <section id="about" className="bespoke-hero-section">
+    <section id="about" className="masthead-section">
       <div className="container">
-        {/* Status bar */}
-        <div className="hero-status-bar">
-          <div className="status-location">
-            <MapPin size={14} className="text-accent" />
-            <span>Montevideo, Uruguay</span>
-          </div>
-          <span className="status-divider">·</span>
-          <div className="status-role">
-            <span className="live-pulse-dot"></span>
-            <span>Software Engineer en Mercado Libre</span>
-          </div>
+        {/* Top Metadata Ledger */}
+        <div className="masthead-meta-row">
+          <span className="mono-meta">ÍNDICE DE OBRA & ARQUITECTURA — ED. 2025/26</span>
+          <span className="mono-meta">MONTEVIDEO, URUGUAY (34°54′S 56°09′O)</span>
         </div>
 
-        <div className="hero-grid">
-          {/* Main Hero Copy */}
-          <div className="hero-content-col">
-            <h1 className="hero-headline">
-              Construyendo software e inteligencia artificial a escala.
+        <div className="masthead-layout">
+          {/* Editorial Main Column */}
+          <div className="masthead-copy">
+            <h1 className="masthead-title">
+              Ingeniería de software, recuperación{' '}
+              <span className="serif-italic">vectorial</span> y sistemas{' '}
+              <span className="serif-italic">agénticos</span> en producción.
             </h1>
 
-            <p className="hero-lead">
-              Hola, soy <strong>Mateo López</strong>. Trabajo en <strong>Mercado Libre</strong>, en el corazón de los sistemas de IA y búsqueda semántica de la plataforma líder de comercio electrónico en América Latina.
-            </p>
+            <div className="masthead-prose">
+              <p className="prose-lead">
+                Soy <strong>Mateo López</strong>, ingeniero de software en{' '}
+                <strong>Mercado Libre</strong>. Trabajo en la infraestructura detrás de la
+                búsqueda semántica y la ejecución de agentes autónomos a escala regional.
+              </p>
 
-            <p className="hero-body">
-              A lo largo de mi trayectoria he pasado por <strong>2 equipos estratégicos</strong> en MELI: desde el diseño de espacios vectoriales densos y bases de datos vectoriales (pgvector & Qdrant) para búsqueda y recuperación semántica de alta fidelidad, hasta la arquitectura de plataformas para <strong>loops agénticos autónomos</strong> orquestando los modelos más avanzados del mundo.
-            </p>
+              <p>
+                Mi recorrido en Mercado Libre abarca dos equipos de plataforma: primero en el
+                paso de búsqueda léxica tradicional a <strong>espacios vectoriales densos</strong>{' '}
+                (embeddings, índices HNSW sobre <code>pgvector</code> y <code>Qdrant</code> con
+                presupuestos de latencia p99 debajo de 30ms); y actualmente en el diseño de{' '}
+                <strong>loops agénticos</strong> que orquestan modelos fundacionales bajo
+                contratos estrictos de especificación (<strong>SDD</strong>) y pruebas
+                deterministas (<strong>TDD</strong>).
+              </p>
 
-            <p className="hero-body">
-              Me apasiona la ingeniería rigurosa: especificaciones claras con <strong>Spec-Driven Development (SDD)</strong>, código validado al milímetro con <strong>Test-Driven Development (TDD)</strong> y microservicios de baja latencia construidos en <strong>Go y Java Spring Boot</strong>.
-            </p>
+              <p>
+                Escribo microservicios en <strong>Go</strong> y <strong>Java (Spring Boot)</strong>{' '}
+                pensados para soportar tráfico real, donde la claridad del contrato importa más
+                que la moda del framework.
+              </p>
+            </div>
 
-            {/* CTAs & Socials */}
-            <div className="hero-actions-row">
-              <button onClick={() => scrollTo('meli-story')} className="btn-primary">
-                <span>Ver Arquitectura MELI</span>
-                <ArrowUpRight size={16} />
+            <div className="masthead-actions">
+              <button
+                type="button"
+                onClick={() => scrollTo('meli-story')}
+                className="btn-ink"
+              >
+                Leer notas de arquitectura (MELI) →
               </button>
 
-              <a href="/MateoLopezCV.pdf" download className="btn-secondary">
-                <Download size={16} />
-                <span>Descargar CV</span>
+              <a href="/MateoLopezCV.pdf" download className="btn-outline">
+                Curriculum Vitae (PDF)
               </a>
+            </div>
 
-              <div className="hero-social-links">
-                <a 
-                  href="https://www.linkedin.com/in/lopezmateo/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="social-btn" 
-                  aria-label="LinkedIn"
-                  title="LinkedIn de Mateo"
-                >
-                  <Linkedin size={18} />
-                </a>
-                <a 
-                  href="https://github.com/TeoLoop" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="social-btn" 
-                  aria-label="GitHub"
-                  title="GitHub de Mateo"
-                >
-                  <Github size={18} />
-                </a>
-                <a 
-                  href="mailto:matelopez2830@gmail.com" 
-                  className="social-btn" 
-                  aria-label="Email"
-                  title="Enviar correo"
-                >
-                  <Mail size={18} />
-                </a>
-              </div>
+            <div className="masthead-links-bar">
+              <a
+                href="https://github.com/TeoLoop"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-link mono-small"
+              >
+                github.com/TeoLoop ↗
+              </a>
+              <span className="dot-sep">/</span>
+              <a
+                href="https://www.linkedin.com/in/lopezmateo/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-link mono-small"
+              >
+                linkedin.com/in/lopezmateo ↗
+              </a>
+              <span className="dot-sep">/</span>
+              <a
+                href="mailto:matelopez2830@gmail.com"
+                className="inline-link mono-small"
+              >
+                matelopez2830@gmail.com
+              </a>
             </div>
           </div>
 
-          {/* Portrait Photo */}
-          <div className="hero-portrait-col">
-            <div className="portrait-card">
-              <div className="portrait-image-wrapper">
-                <img src={FotoPerfil} alt="Mateo López" className="portrait-img" />
-              </div>
-              <div className="portrait-meta-badge">
-                <div className="badge-text-block">
-                  <span className="badge-name">Mateo López</span>
-                  <span className="badge-title">Software Engineer · AI & Systems</span>
-                </div>
-                <div className="badge-company-tag">Mercado Libre</div>
-              </div>
+          {/* Archival Portrait Frame */}
+          <figure className="masthead-figure">
+            <div className="figure-frame">
+              <img
+                src={FotoPerfil}
+                alt="Retrato de Mateo López"
+                className="figure-img"
+              />
             </div>
+            <figcaption className="figure-caption">
+              <div className="caption-row">
+                <span className="caption-ref">FIG. 01</span>
+                <span className="caption-subject">Mateo López — Montevideo</span>
+              </div>
+              <div className="caption-row caption-sub">
+                <span>Rol actual: Software Engineer @ Mercado Libre</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        {/* Bottom Architectural Ledger */}
+        <div className="masthead-ledger">
+          <div className="ledger-cell">
+            <span className="ledger-key">01 / ACTUALIDAD</span>
+            <span className="ledger-val">Mercado Libre (2 equipos core)</span>
+          </div>
+          <div className="ledger-cell">
+            <span className="ledger-key">02 / ESPECIALIDAD</span>
+            <span className="ledger-val">Vector Search · Runtimes Agénticos</span>
+          </div>
+          <div className="ledger-cell">
+            <span className="ledger-key">03 / LENGUAJES BASE</span>
+            <span className="ledger-val">Go · Java (Spring Boot) · SQL · JS/TS</span>
+          </div>
+          <div className="ledger-cell">
+            <span className="ledger-key">04 / METODOLOGÍA</span>
+            <span className="ledger-val">Spec-Driven (SDD) &amp; TDD (&gt;95%)</span>
           </div>
         </div>
       </div>

@@ -1,95 +1,94 @@
 import React from 'react';
-import { Sparkles, ShieldCheck, Server, Cloud, Check } from 'lucide-react';
 import '../styles/Skills.css';
 
-const SKILL_PILLARS = [
+const TECHNICAL_INDEX = [
   {
-    title: 'IA Generativa & Espacios Vectoriales',
-    icon: Sparkles,
-    desc: 'Diseño e indexación de espacios vectoriales de alta dimensionalidad para búsqueda semántica masiva y RAG.',
+    code: 'DOM-01',
+    domain: 'Búsqueda Semántica & Espacios Vectoriales',
+    notes:
+      'Modelado de similitud semántica en catálogos masivos, indexación aproximada de vecinos más cercanos y recuperación híbrida con presupuestos estrictos de latencia.',
     items: [
-      'Embeddings Vectoriales & Espacios Densos',
-      'pgvector & Qdrant Cluster',
-      'Similitud Coseno & HNSW',
-      'RAG Avanzado & Búsqueda Híbrida',
-      'Modelos SOTA (Claude, Gemini, DeepSeek)'
+      'Dense Vector Embeddings',
+      'Qdrant & pgvector (PostgreSQL)',
+      'Índices HNSW & Similitud Coseno',
+      'Búsqueda Híbrida (BM25 + ANN)',
+      'Pipelines RAG de baja latencia'
     ]
   },
   {
-    title: 'Loops Agénticos, SDD & TDD',
-    icon: ShieldCheck,
-    desc: 'Ingeniería rigurosa basada en especificaciones formales, pruebas exhaustivas y flujos autónomos.',
+    code: 'DOM-02',
+    domain: 'Runtimes Agénticos, SDD & Evaluación',
+    notes:
+      'Construcción de agentes con razonamiento multi-paso e invocación determinista de herramientas bajo contratos formales y suites automatizadas de regresión.',
     items: [
       'Loops Agénticos Autónomos',
-      'Tool Calling Estructurado',
+      'Structured Tool Calling & JSON Schemas',
       'Spec-Driven Development (SDD)',
       'Test-Driven Development (TDD >95%)',
-      'Evaluaciones Automatizadas de LLMs'
+      'Orquestación de LLMs (Claude, Gemini, GPT, DeepSeek)'
     ]
   },
   {
-    title: 'Backend & Sistemas Distribuidos',
-    icon: Server,
-    desc: 'Microservicios de alta concurrencia y resiliencia ante picos masivos de tráfico en América Latina.',
+    code: 'DOM-03',
+    domain: 'Arquitectura Backend & Sistemas Distribuidos',
+    notes:
+      'Diseño de microservicios concurrentes, APIs tipadas y persistencia relacional o documental capaces de absorber picos regionales de tráfico.',
     items: [
-      'Java & Spring Boot',
       'Go (Golang)',
-      'Arquitecturas Orientadas a Eventos',
-      'PostgreSQL, Solr & MySQL',
-      'APIs RESTful de Alto Rendimiento'
+      'Java & Spring Boot / Spring Security',
+      'PostgreSQL, Apache Solr, MySQL, SQL Server',
+      'Arquitecturas Orientadas a Eventos & WebSockets',
+      'Diseño de APIs RESTful & Contratos'
     ]
   },
   {
-    title: 'Cloud, DevOps & Observabilidad',
-    icon: Cloud,
-    desc: 'Despliegues automatizados y trazabilidad en tiempo real sobre clústeres de contenedores.',
+    code: 'DOM-04',
+    domain: 'Infraestructura, Contenedores & Frontend',
+    notes:
+      'Automatización del ciclo de entrega, observabilidad de métricas p95/p99 en producción y desarrollo de interfaces web rápidas.',
     items: [
-      'Kubernetes & Docker',
-      'Pipelines CI/CD Automatizados',
-      'Prometheus & Grafana (Latencia p99)',
-      'Elasticsearch & Kibana',
-      'Control de Versiones con Git'
+      'Kubernetes & Docker / Docker Compose',
+      'Pipelines CI/CD & Git Workflows',
+      'Observabilidad (Prometheus, Grafana, Kibana)',
+      'React, Next.js & Node.js',
+      'Pruebas de Carga (JMeter, Postman)'
     ]
   }
 ];
 
 const Skills = () => {
   return (
-    <section id="skills" className="apple-skills-section">
+    <section id="skills" className="editorial-section">
       <div className="container">
-        <div className="section-header-block">
-          <span className="section-tag">Capacidades Técnicas</span>
-          <h2 className="section-headline">Habilidades & Metodologías</h2>
-          <p className="section-subhead">
-            Enfoque holístico de ingeniería que combina los últimos avances en modelos de inteligencia artificial con la solidez de arquitecturas backend de misión crítica.
-          </p>
-        </div>
+        <div className="editorial-grid">
+          <aside className="section-sidebar">
+            <span className="section-index">§ 04 — Oficio &amp; Stack</span>
+            <h2 className="section-title">Especificación técnica</h2>
+            <p className="section-note">
+              Herramientas y prácticas utilizadas diariamente en entornos productivos.
+            </p>
+          </aside>
 
-        <div className="skills-pillar-grid">
-          {SKILL_PILLARS.map((pillar, idx) => {
-            const Icon = pillar.icon;
-            return (
-              <div key={idx} className="apple-card skill-pillar-card">
-                <div className="pillar-header-wrap">
-                  <div className="pillar-icon-box">
-                    <Icon size={20} />
-                  </div>
-                  <h3 className="pillar-card-title">{pillar.title}</h3>
+          <div className="spec-matrix">
+            {TECHNICAL_INDEX.map((group) => (
+              <div key={group.code} className="spec-row">
+                <div className="spec-domain-col">
+                  <span className="spec-code">{group.code}</span>
+                  <h3 className="spec-domain-title">{group.domain}</h3>
+                  <p className="spec-domain-notes">{group.notes}</p>
                 </div>
 
-                <p className="pillar-card-desc">{pillar.desc}</p>
-
-                <ul className="pillar-checklist">
-                  {pillar.items.map((item, i) => (
-                    <li key={i} className="checklist-row">
-                      <Check size={15} className="check-icon" />
-                      <span>{item}</span>
+                <ul className="spec-items-col">
+                  {group.items.map((item, i) => (
+                    <li key={i} className="spec-item-row">
+                      <span className="spec-item-idx">0{i + 1}</span>
+                      <span className="spec-item-name">{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>

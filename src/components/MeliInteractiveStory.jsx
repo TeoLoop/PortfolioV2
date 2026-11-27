@@ -1,269 +1,204 @@
 import React, { useState } from 'react';
-import { 
-  Database, 
-  Network, 
-  Sparkles, 
-  CheckCircle2, 
-  ArrowRight, 
-  Cpu, 
-  ShieldCheck, 
-  Layers, 
-  Server,
-  Zap
-} from 'lucide-react';
 import '../styles/MeliInteractiveStory.css';
 
-const SEARCH_DEMOS = [
+const SEARCH_TRACES = [
   {
-    query: "Notebook ultraliviana para programar con buena autonomía",
-    vectorPreview: "[0.784, -0.412, 0.902, -0.115, 0.638, ...]",
-    similarity: "98.4%",
-    latency: "19ms",
-    resultItem: "MacBook Air M3 16GB / 512GB SSD",
-    insight: "El modelo comprende 'autonomía' y 'programar' en el espacio vectorial y mapea directamente al equipo óptimo sin necesidad de coincidencia exacta de palabras."
+    id: 'trace-01',
+    query: 'notebook liviana para programar con buena batería',
+    tokens: ['notebook', 'liviana', 'programar', 'batería'],
+    vector: '[0.0418, -0.0892, 0.1143, -0.0271, 0.0764, ... 1536d]',
+    indexParams: 'HNSW (ef_search=64, M=16) · cosine',
+    latencyBreakdown: 'embed: 6.2ms | ann_search: 9.4ms | rerank: 3.4ms (total: 19.0ms)',
+    topMatch: 'MacBook Air M3 16GB RAM / 512GB SSD',
+    cosineScore: '0.942',
+    lexicalMatch: '0.310 (falla por ausencia de palabra "batería" en ficha)',
+    note: 'La ficha técnica original habla de "18 horas de autonomía" y "chip M3". El vector denso captura la equivalencia semántica sin depender de reglas de sinónimos manuales.'
   },
   {
-    query: "Cámara mirrorless compacta para video 4K 60fps",
-    vectorPreview: "[0.312, 0.884, -0.521, 0.741, -0.098, ...]",
-    similarity: "97.6%",
-    latency: "23ms",
-    resultItem: "Sony Alpha 6700 + Lente 18-50mm f/2.8",
-    insight: "Búsqueda vectorial en Qdrant con índices HNSW: filtro de categorías y similitud semántica calculada en milisegundos."
+    id: 'trace-02',
+    query: 'zapatillas impermeables para trekking o lluvia',
+    tokens: ['zapatillas', 'impermeables', 'trekking', 'lluvia'],
+    vector: '[-0.0612, 0.0341, 0.0987, 0.0529, -0.0411, ... 1536d]',
+    indexParams: 'HNSW (ef_search=64, M=16) · hybrid (BM25 + Dense)',
+    latencyBreakdown: 'embed: 5.8ms | ann_search: 7.1ms | rerank: 3.1ms (total: 16.0ms)',
+    topMatch: 'Salomon XT-6 Gore-Tex Trail Running',
+    cosineScore: '0.928',
+    lexicalMatch: '0.405 (la ficha especifica membrana "Gore-Tex", no "lluvia")',
+    note: 'En el espacio vectorial, el atributo implícito "Gore-Tex" queda vecino a consultas sobre impermeabilidad y lluvia en senderismo.'
   },
   {
-    query: "Zapatillas urbanas resistentes al agua para caminar",
-    vectorPreview: "[0.615, -0.221, 0.448, 0.912, -0.340, ...]",
-    similarity: "96.8%",
-    latency: "16ms",
-    resultItem: "Salomon XT-6 Gore-Tex Waterproof",
-    insight: "Resolución de sinonimia y atributos implícitos (Gore-Tex = resistente al agua) sin reglas manuales frágiles."
+    id: 'trace-03',
+    query: 'cámara compacta para grabar video 4k sin que pese',
+    tokens: ['cámara', 'compacta', 'video', '4k', 'peso'],
+    vector: '[0.0195, 0.0772, -0.0641, 0.0812, -0.0129, ... 1536d]',
+    indexParams: 'Qdrant Cluster · shard_key=category_electronics',
+    latencyBreakdown: 'embed: 6.5ms | ann_search: 12.1ms | rerank: 4.4ms (total: 23.0ms)',
+    topMatch: 'Sony Alpha a6700 Mirrorless APS-C (493g)',
+    cosineScore: '0.919',
+    lexicalMatch: '0.512 (coincide "4K", ignora restricción de peso)',
+    note: 'El filtrado pre-ANN por metadatos estructurados combinado con similitud coseno prioriza cuerpos APS-C livianos frente a cámaras de cine pesadas.'
   }
 ];
 
 export const MeliInteractiveStory = () => {
-  const [activeTab, setActiveTab] = useState('search'); // 'search' | 'agents'
-  const [selectedDemoIdx, setSelectedDemoIdx] = useState(0);
-
-  const currentDemo = SEARCH_DEMOS[selectedDemoIdx];
+  const [selectedTraceIdx, setSelectedTraceIdx] = useState(0);
+  const trace = SEARCH_TRACES[selectedTraceIdx];
 
   return (
-    <section id="meli-story" className="meli-story-section">
+    <section id="meli-story" className="editorial-section">
       <div className="container">
-        {/* Section Header */}
-        <div className="meli-story-header">
-          <span className="section-tag">Mercado Libre · Experiencia Central</span>
-          <h2 className="section-headline">2 Equipos Estratégicos. Escala Masiva.</h2>
-          <p className="section-subhead">
-            En Mercado Libre no hacemos prototipos de juguete. Diseñamos sistemas de inteligencia artificial y microservicios que operan bajo millones de solicitudes diarias en América Latina.
-          </p>
-        </div>
+        <div className="editorial-grid">
+          {/* Left Sticky Sidebar */}
+          <aside className="section-sidebar">
+            <span className="section-index">§ 01 — Caso de Estudio</span>
+            <h2 className="section-title">Notas de ingeniería en Mercado Libre</h2>
+            <p className="section-note">
+              Dos equipos de plataforma core: recuperación vectorial sub-30ms y ejecución agéntica gobernada por especificaciones.
+            </p>
+          </aside>
 
-        {/* 2 Teams Navigation Selector */}
-        <div className="teams-switcher">
-          <button 
-            className={`team-nav-btn ${activeTab === 'search' ? 'active' : ''}`}
-            onClick={() => setActiveTab('search')}
-          >
-            <div className="nav-icon-wrap icon-search">
-              <Database size={18} />
-            </div>
-            <div className="nav-text-wrap">
-              <span className="team-eyebrow">Equipo 01</span>
-              <span className="team-title">Búsqueda Semántica & Vectores</span>
-            </div>
-          </button>
+          {/* Right Editorial Content */}
+          <div className="meli-monograph-body">
+            {/* Case A: Vector Search */}
+            <article className="case-block">
+              <header className="case-header">
+                <span className="case-code">EQUIPO A // RECUPERACIÓN SEMÁNTICA &amp; VECTORES</span>
+                <h3 className="case-heading">
+                  Del índice invertido al espacio vectorial denso
+                </h3>
+              </header>
 
-          <button 
-            className={`team-nav-btn ${activeTab === 'agents' ? 'active' : ''}`}
-            onClick={() => setActiveTab('agents')}
-          >
-            <div className="nav-icon-wrap icon-agent">
-              <Network size={18} />
-            </div>
-            <div className="nav-text-wrap">
-              <span className="team-eyebrow">Equipo 02</span>
-              <span className="team-title">Plataforma de Agentes & SDD/TDD</span>
-            </div>
-          </button>
-        </div>
+              <div className="case-columns">
+                <div className="case-prose">
+                  <p>
+                    En un catálogo de cientos de millones de publicaciones, la coincidencia exacta de palabras clave (BM25 tradicional) se vuelve ciega cuando el usuario describe una necesidad en lugar del nombre técnico del producto.
+                  </p>
+                  <p>
+                    Participé en el diseño e integración de pipelines de <strong>embeddings densos</strong> e indexación aproximada de vecinos más cercanos (<strong>HNSW</strong>) sobre <code>pgvector</code> y clústeres de <code>Qdrant</code>, expuestos mediante microservicios de baja latencia en <strong>Go</strong> y <strong>Java (Spring Boot)</strong>.
+                  </p>
+                </div>
 
-        {/* Dynamic Interactive Card Content */}
-        {activeTab === 'search' ? (
-          <div className="card-bespoke story-card">
-            <div className="story-split-grid">
-              {/* Left narrative */}
-              <div className="story-narrative-col">
-                <span className="pillar-label">El Desafío & La Solución</span>
-                <h3 className="story-card-title">De coincidencia de palabras a comprensión del significado</h3>
-                <p className="story-card-text">
-                  La búsqueda tradicional por palabras clave falla ante consultas naturales, términos ambiguos o errores ortográficos. En este equipo trabajamos en la transición hacia <strong>espacios vectoriales densos</strong>.
-                </p>
-                <p className="story-card-text">
-                  Cada producto y cada consulta se transforma en un vector matemático. Mediante clústeres de <strong>pgvector y Qdrant</strong> con indexación aproximada HNSW, calculamos la <strong>similitud coseno</strong> para recuperar los artículos más relevantes con una latencia imperceptible (p99 inferior a 30ms) sobre microservicios en <strong>Go</strong> y <strong>Java Spring Boot</strong>.
-                </p>
-
-                <div className="story-specs-list">
-                  <div className="spec-item">
-                    <Zap size={16} className="text-accent" />
-                    <div>
-                      <strong>Latencia p99 &lt; 30ms</strong>
-                      <span>Optimizada para picos masivos de tráfico regional</span>
-                    </div>
+                <dl className="case-specs-dl">
+                  <div className="dl-row">
+                    <dt>Presupuesto p99</dt>
+                    <dd>&lt; 30ms en ventana de lectura</dd>
                   </div>
-                  <div className="spec-item">
-                    <Database size={16} className="text-accent" />
-                    <div>
-                      <strong>Bases de Datos Vectoriales</strong>
-                      <span>pgvector, Qdrant y búsqueda híbrida (BM25 + Dense)</span>
-                    </div>
+                  <div className="dl-row">
+                    <dt>Motor Vectorial</dt>
+                    <dd>Qdrant &amp; PostgreSQL (pgvector)</dd>
                   </div>
-                  <div className="spec-item">
-                    <Server size={16} className="text-accent" />
-                    <div>
-                      <strong>Microservicios en Go & Java</strong>
-                      <span>Despliegues en clústeres Kubernetes con resiliencia total</span>
-                    </div>
+                  <div className="dl-row">
+                    <dt>Estrategia</dt>
+                    <dd>Búsqueda híbrida (Léxica + Cosine ANN)</dd>
+                  </div>
+                  <div className="dl-row">
+                    <dt>Servicios</dt>
+                    <dd>Go · Java Spring Boot · Kubernetes</dd>
+                  </div>
+                </dl>
+              </div>
+
+              {/* Technical Trace Inspector (Non-AI-Cliché Interactive Log) */}
+              <div className="trace-inspector">
+                <div className="trace-toolbar">
+                  <span className="trace-title">INSPECTOR DE TRAZA VECTORIAL (EJEMPLOS ILUSTRATIVOS)</span>
+                  <div className="trace-tabs">
+                    {SEARCH_TRACES.map((item, idx) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setSelectedTraceIdx(idx)}
+                        className={`trace-tab-btn ${selectedTraceIdx === idx ? 'active' : ''}`}
+                      >
+                        #{idx + 1}: "{item.query.slice(0, 24)}…"
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="trace-terminal">
+                  <div className="trace-line">
+                    <span className="t-key">QUERY_RAW</span>
+                    <span className="t-val t-strong">"{trace.query}"</span>
+                  </div>
+                  <div className="trace-line">
+                    <span className="t-key">EMBEDDING</span>
+                    <span className="t-val">{trace.vector}</span>
+                  </div>
+                  <div className="trace-line">
+                    <span className="t-key">INDEX_CFG</span>
+                    <span className="t-val">{trace.indexParams}</span>
+                  </div>
+                  <div className="trace-line">
+                    <span className="t-key">TIMING_P99</span>
+                    <span className="t-val t-accent">{trace.latencyBreakdown}</span>
+                  </div>
+                  <div className="trace-line">
+                    <span className="t-key">BM25_BASELINE</span>
+                    <span className="t-val t-muted">{trace.lexicalMatch}</span>
+                  </div>
+                  <div className="trace-line">
+                    <span className="t-key">TOP_NEIGHBOR</span>
+                    <span className="t-val t-strong">
+                      {trace.topMatch} (cosine={trace.cosineScore})
+                    </span>
+                  </div>
+                  <div className="trace-observation">
+                    <span className="obs-label">NOTA TÉCNICA:</span> {trace.note}
                   </div>
                 </div>
               </div>
+            </article>
 
-              {/* Right interactive visualizer */}
-              <div className="story-interactive-col">
-                <div className="interactive-box-header">
-                  <Sparkles size={15} className="text-accent" />
-                  <span>Simulador de Recuperación Semántica</span>
+            {/* Case B: Agentic Loops & SDD/TDD */}
+            <article className="case-block case-block-second">
+              <header className="case-header">
+                <span className="case-code">EQUIPO B // PLATAFORMA DE AGENTES, SDD &amp; TDD</span>
+                <h3 className="case-heading">
+                  Loops agénticos deterministas gobernados por contratos formales
+                </h3>
+              </header>
+
+              <div className="case-columns">
+                <div className="case-prose">
+                  <p>
+                    Un LLM conectado directamente a servicios productivos sin invariantes es un riesgo operativo. En mi segundo equipo dentro de Mercado Libre nos enfocamos en construir la arquitectura de ejecución para <strong>loops agénticos autónomos</strong>.
+                  </p>
+                  <p>
+                    Integramos modelos fundacionales de frontera (Claude, Gemini, GPT, DeepSeek) bajo <strong>Spec-Driven Development (SDD)</strong> y <strong>Test-Driven Development (TDD)</strong>: cada herramienta expuesta al agente tiene esquemas tipados, precondiciones verificables y suites de evaluación continua antes de tocar producción.
+                  </p>
                 </div>
 
-                <p className="interactive-hint">
-                  Selecciona una consulta real para inspeccionar cómo el pipeline vectorial mapea la intención:
-                </p>
-
-                <div className="query-pills-cluster">
-                  {SEARCH_DEMOS.map((demo, idx) => (
-                    <button
-                      key={idx}
-                      className={`query-chip ${selectedDemoIdx === idx ? 'active' : ''}`}
-                      onClick={() => setSelectedDemoIdx(idx)}
-                    >
-                      "{demo.query.substring(0, 36)}..."
-                    </button>
-                  ))}
-                </div>
-
-                <div className="vector-results-card">
-                  <div className="metric-row">
-                    <div>
-                      <span className="m-label">VECTOR EMBEDDING</span>
-                      <code className="m-val">{currentDemo.vectorPreview}</code>
-                    </div>
-                    <div className="m-badge">
-                      <span className="m-label">LATENCIA</span>
-                      <span className="m-val text-accent">{currentDemo.latency}</span>
-                    </div>
-                  </div>
-
-                  <div className="result-match-box">
-                    <div className="match-top">
-                      <CheckCircle2 size={16} className="text-accent" />
-                      <span className="match-title">Top 1 Nearest Neighbor</span>
-                      <span className="match-score">Score: <strong>{currentDemo.similarity}</strong></span>
-                    </div>
-                    <div className="match-product-name">{currentDemo.resultItem}</div>
-                    <p className="match-insight">{currentDemo.insight}</p>
-                  </div>
+                <div className="sdd-blueprint">
+                  <div className="blueprint-header">CICLO DE EJECUCIÓN Y VERIFICACIÓN</div>
+                  <ol className="blueprint-steps">
+                    <li>
+                      <span className="bp-step-id">01 / SPEC</span>
+                      <div>
+                        <strong>Contrato formal de entrada/salida (SDD)</strong>
+                        <p>Definición explícita de esquemas JSON, permisos e invariantes de dominio antes de implementar el nodo.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span className="bp-step-id">02 / LOOP</span>
+                      <div>
+                        <strong>Planificación &amp; Tool Calling tipado</strong>
+                        <p>El agente razona en múltiples pasos e invoca microservicios internos validando tipos y tiempos de espera.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span className="bp-step-id">03 / EVAL</span>
+                      <div>
+                        <strong>Aserciones TDD &amp; Guardrails (&gt;95% cov)</strong>
+                        <p>Tests deterministas y evaluaciones automatizadas interceptan desviaciones o alucinaciones antes de emitir la respuesta.</p>
+                      </div>
+                    </li>
+                  </ol>
                 </div>
               </div>
-            </div>
+            </article>
           </div>
-        ) : (
-          <div className="card-bespoke story-card">
-            <div className="story-split-grid">
-              {/* Left narrative */}
-              <div className="story-narrative-col">
-                <span className="pillar-label">Autonomía con Control Riguroso</span>
-                <h3 className="story-card-title">Loops Agénticos Gobernados por SDD & TDD</h3>
-                <p className="story-card-text">
-                  Un modelo de lenguaje aislado alucina o no puede operar sobre bases de datos de producción. En este equipo diseñamos <strong>loops agénticos autónomos</strong> donde los modelos razonan, seleccionan herramientas (Tool Calling) y ejecutan flujos de negocio complejos con auto-corrección.
-                </p>
-                <p className="story-card-text">
-                  Para garantizar que un agente nunca rompa producción, aplicamos dos principios fundamentales:
-                </p>
-
-                <div className="story-specs-list">
-                  <div className="spec-item">
-                    <ShieldCheck size={16} className="text-accent" />
-                    <div>
-                      <strong>Spec-Driven Development (SDD)</strong>
-                      <span>Los contratos de entrada, salida e invariantes de seguridad se especifican formalmente antes de escribir una línea de código.</span>
-                    </div>
-                  </div>
-                  <div className="spec-item">
-                    <CheckCircle2 size={16} className="text-accent" />
-                    <div>
-                      <strong>Test-Driven Development (TDD &gt;95%)</strong>
-                      <span>Baterías de tests unitarios, de integración y evaluaciones automáticas continuas (evals) que validan el comportamiento determinista del agente.</span>
-                    </div>
-                  </div>
-                  <div className="spec-item">
-                    <Cpu size={16} className="text-accent" />
-                    <div>
-                      <strong>Orquestación SOTA Continua</strong>
-                      <span>Integración constante con los modelos de vanguardia de la industria (Claude, Gemini, DeepSeek, GPT) según costo, latencia y precisión.</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right agent flow visualization */}
-              <div className="story-interactive-col">
-                <div className="interactive-box-header">
-                  <Network size={15} className="text-accent" />
-                  <span>Pipeline de Ejecución Agéntica</span>
-                </div>
-
-                <div className="agentic-pipeline-flow">
-                  <div className="agent-step-node">
-                    <div className="node-num">01</div>
-                    <div className="node-info">
-                      <h4>Análisis de Intención & SDD</h4>
-                      <p>Valida la solicitud contra el contrato formal de especificación.</p>
-                    </div>
-                  </div>
-
-                  <div className="agent-step-arrow">↓</div>
-
-                  <div className="agent-step-node">
-                    <div className="node-num">02</div>
-                    <div className="node-info">
-                      <h4>Tool Calling Determinista</h4>
-                      <p>Invoca microservicios internos y bases de datos con parámetros tipados.</p>
-                    </div>
-                  </div>
-
-                  <div className="agent-step-arrow">↓</div>
-
-                  <div className="agent-step-node">
-                    <div className="node-num">03</div>
-                    <div className="node-info">
-                      <h4>Evaluación & TDD Assertion</h4>
-                      <p>El loop valida la respuesta contra las aserciones de calidad antes del retorno.</p>
-                    </div>
-                  </div>
-
-                  <div className="agent-step-arrow">↓</div>
-
-                  <div className="agent-step-node node-success">
-                    <div className="node-num">04</div>
-                    <div className="node-info">
-                      <h4>Respuesta Segura en Producción</h4>
-                      <p>Microservicio en Go / Java retorna el resultado garantizado al usuario final.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+        </div>
       </div>
     </section>
   );

@@ -3,17 +3,17 @@
 .meli-monograph-body {
   display: flex;
   flex-direction: column;
-  gap: 4rem;
+  gap: 3.5rem;
 }
 
 .case-block {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
 .case-block-second {
-  padding-top: 3.5rem;
+  padding-top: 3.25rem;
   border-top: 1px solid var(--border-color);
 }
 
@@ -103,122 +103,6 @@
   color: var(--text-primary);
   font-weight: 500;
   text-align: right;
-}
-
-/* Trace Inspector */
-.trace-inspector {
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-surface);
-  margin-top: 0.5rem;
-}
-
-.trace-toolbar {
-  padding: 0.85rem 1.15rem;
-  border-bottom: 1px solid var(--border-color);
-  background-color: var(--bg-secondary);
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.trace-title {
-  font-family: var(--font-mono);
-  font-size: 0.69rem;
-  letter-spacing: 0.05em;
-  color: var(--text-tertiary);
-}
-
-.trace-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.trace-tab-btn {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  padding: 0.32rem 0.65rem;
-  background-color: var(--bg-primary);
-  border: 1px solid var(--border-color);
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.trace-tab-btn:hover {
-  border-color: var(--text-primary);
-  color: var(--text-primary);
-}
-
-.trace-tab-btn.active {
-  background-color: var(--text-primary);
-  border-color: var(--text-primary);
-  color: var(--bg-primary);
-}
-
-.trace-terminal {
-  padding: 1.15rem;
-  font-family: var(--font-mono);
-  font-size: 0.77rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.trace-line {
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 0.75rem;
-  align-items: baseline;
-  line-height: 1.45;
-}
-
-@media (max-width: 560px) {
-  .trace-line {
-    grid-template-columns: 1fr;
-    gap: 0.15rem;
-  }
-}
-
-.t-key {
-  color: var(--text-tertiary);
-  font-size: 0.7rem;
-}
-
-.t-val {
-  color: var(--text-secondary);
-  word-break: break-word;
-}
-
-.t-strong {
-  color: var(--text-primary);
-  font-weight: 500;
-}
-
-.t-accent {
-  color: var(--accent-primary);
-}
-
-.t-muted {
-  color: var(--text-tertiary);
-}
-
-.trace-observation {
-  margin-top: 0.5rem;
-  padding-top: 0.75rem;
-  border-top: 1px dashed var(--border-color);
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  line-height: 1.55;
-  color: var(--text-secondary);
-}
-
-.obs-label {
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  color: var(--accent-primary);
-  font-weight: 500;
-  margin-right: 0.35rem;
 }
 
 /* SDD Blueprint */

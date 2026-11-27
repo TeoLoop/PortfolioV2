@@ -6,7 +6,7 @@ const TECHNICAL_INDEX = [
     code: 'DOM-01',
     domain: 'Búsqueda Semántica & Espacios Vectoriales',
     notes:
-      'Modelado de similitud semántica en catálogos masivos, indexación aproximada de vecinos más cercanos y recuperación híbrida con presupuestos estrictos de latencia.',
+      'Modelado de similitud semántica a escala, indexación aproximada de vecinos más cercanos y recuperación híbrida con presupuestos estrictos de latencia.',
     items: [
       'Dense Vector Embeddings',
       'Qdrant & pgvector (PostgreSQL)',

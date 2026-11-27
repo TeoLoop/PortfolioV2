@@ -10,7 +10,7 @@ const Header = () => {
 
   const navItems = [
     { id: 'about', label: 'Sobre mí' },
-    { id: 'experience', label: 'Mercado Libre' },
+    { id: 'meli-story', label: 'Mercado Libre' },
     { id: 'projects', label: 'Proyectos' },
     { id: 'skills', label: 'Habilidades' },
     { id: 'contact', label: 'Contacto' }

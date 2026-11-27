@@ -12,16 +12,16 @@ const EXPERIENCES = [
     summary: 'Diseño e implementación de sistemas de Inteligencia Artificial de alta exigencia para la plataforma de comercio electrónico líder de América Latina. Trayectoria en 2 equipos de ingeniería estratégica:',
     pillars: [
       {
-        title: 'Equipo 01: Core AI Search & Embeddings Vectoriales',
-        desc: 'Evolución del motor de búsqueda de matching léxico tradicional a espacios vectoriales densos (1536-D). Implementación y optimización de bases de datos vectoriales (pgvector & Qdrant) con índices HNSW/IVFFlat, logrando tiempos de retrieval semántico sub-30ms p99 sobre millones de ítems.'
+        title: 'Equipo 01: Búsqueda Semántica & Recuperación Vectorial',
+        desc: 'Evolución del motor de búsqueda de Mercado Libre de coincidencia de texto a espacios vectoriales densos con embeddings. Implementación y optimización de bases de datos vectoriales (pgvector & Qdrant) con índices HNSW para búsqueda semántica masiva con latencias sub-30ms p99.'
       },
       {
-        title: 'Equipo 02: Plataforma Agéntica & Modelos SOTA',
-        desc: 'Diseño de loops agénticos autónomos con llamadas estructuradas a herramientas (Tool Calling) y auto-reflexión. Orquestación de modelos fundacionales de vanguardia (Claude 3.5 Sonnet, Gemini 2.0, DeepSeek, GPT-4o) bajo metodologías rigurosas de Spec-Driven Development (SDD) y Test-Driven Development (TDD) con cobertura superior al 95%.'
+        title: 'Equipo 02: Plataforma de Agentes Autónomos & Modelos SOTA',
+        desc: 'Diseño de loops agénticos autónomos con llamadas estructuradas a herramientas (Tool Calling) y auto-reflexión. Orquestación de modelos de vanguardia (Claude, Gemini, DeepSeek) bajo rigurosas prácticas de Spec-Driven Development (SDD) y Test-Driven Development (TDD) con más del 95% de cobertura.'
       },
       {
-        title: 'Arquitectura Backend Distribuida & Escala',
-        desc: 'Desarrollo de microservicios resilientes y de ultra-bajo footprint en Go y Java (Spring Boot), desplegados en Kubernetes y Docker con mensajería asíncrona ante picos masivos de concurrencia.'
+        title: 'Arquitectura Backend & Microservicios a Escala',
+        desc: 'Desarrollo de microservicios resilientes de baja latencia en Go y Java (Spring Boot), operando sobre clústeres Kubernetes con mensajería distribuida ante picos masivos de demanda en América Latina.'
       }
     ],
     technologies: ['Vector Embeddings', 'pgvector', 'Qdrant', 'Loops Agénticos', 'SDD & TDD', 'Claude 3.5 & Gemini', 'Go', 'Java (Spring Boot)', 'Kubernetes', 'Docker']

@@ -8,11 +8,11 @@ const SKILL_PILLARS = [
     icon: Sparkles,
     desc: 'Diseño e indexación de espacios vectoriales de alta dimensionalidad para búsqueda semántica masiva y RAG.',
     items: [
-      'Embeddings Vectoriales (1536-D)',
+      'Embeddings Vectoriales & Espacios Densos',
       'pgvector & Qdrant Cluster',
       'Similitud Coseno & HNSW',
       'RAG Avanzado & Búsqueda Híbrida',
-      'Orquestación SOTA (Claude, Gemini, DeepSeek)'
+      'Modelos SOTA (Claude, Gemini, DeepSeek)'
     ]
   },
   {

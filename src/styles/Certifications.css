@@ -54,10 +54,10 @@
     }
 
     .cert-card {
-      background-color: var(--bg-primary);
+      background-color: var(--card-bg);
       border: 1px solid var(--border-color);
-      border-radius: 6px;
-      padding: 1.5rem;
+      border-radius: 16px;
+      padding: 1.75rem;
       transition: all 0.25s ease;
       position: relative;
       overflow: hidden;

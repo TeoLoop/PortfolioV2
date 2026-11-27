@@ -16,10 +16,10 @@
 }
 
 .info-card {
-    background-color: var(--bg-primary);
+    background-color: var(--card-bg);
     border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 2rem;
+    border-radius: 16px;
+    padding: 2.25rem;
     height: fit-content;
 }
 
@@ -38,7 +38,7 @@
     background-color: var(--bg-secondary) ;
     border: 1px solid var(--border-color);
     color: var(--text-primary) ;
-    border-radius: 4px;
+    border-radius: 10px;
     text-decoration: none;
     transition: all 0.2s ease;
 }
@@ -104,7 +104,7 @@
     padding: 0.6rem;
     background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
-    border-radius: 4px;
+    border-radius: 10px;
     text-decoration: none;
     color: var(--text-secondary) !important;
     transition: all 0.2s ease;
@@ -117,10 +117,10 @@
 }
 
 .contact-form-container {
-    background-color: var(--bg-primary);
+    background-color: var(--card-bg);
     border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 2rem;
+    border-radius: 16px;
+    padding: 2.25rem;
 }
 
 .contact-form {
